@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绵阳城市学院 · 创意设计学院 — 项目制教学成果平台</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    --bg:#000; --fg:#fff; --gold:#c9a86a;
+    --ink:#141414; --muted:#7d7d7d; --soft:#a6a6a6;
+    --line:#e6e4df; --paper:#fbfaf8; --warn:#b45b2a;
+  }
+
+  html{ scroll-behavior:smooth; }
+
+  html,body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Inter","Helvetica Neue",Arial,"PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative; width:100%; height:100vh; min-height:820px;
+    overflow:hidden; background:#000;
+  }
+
+  .hero-inner{
+    position:relative;
+    width:100%;
+    max-width:1280px;
+    height:100%;
+    margin:0 auto;
+    padding:0 44px;
+    z-index:12;
+    pointer-events:none;
+  }
+  .hero-inner > *{ pointer-events:auto; }
+
+  .light-band{
+    position:absolute; left:-10%; top:45%; width:120%; height:260px;
+    transform:translateY(-50%) rotate(-3deg);
+    background:
+      radial-gradient(ellipse 36% 50% at 14% 50%, rgba(255,63,164,.95), transparent 70%),
+      radial-gradient(ellipse 34% 55% at 86% 50%, rgba(255,63,164,.95), transparent 70%),
+      radial-gradient(ellipse 50% 42% at 50% 50%, rgba(139,92,255,.75), transparent 75%);
+    filter:blur(28px); opacity:.95; pointer-events:none; z-index:1;
+  }
+
+  .light-flow{
+    position:absolute; left:-15%; top:42%; width:130%; height:320px;
+    transform:translateY(-50%) rotate(-3deg);
+    background:
+      radial-gradient(ellipse 30% 55% at 18% 50%, rgba(255,40,120,.95), transparent 70%),
+      radial-gradient(ellipse 28% 52% at 40% 46%, rgba(180,40,255,.85), transparent 72%),
+      radial-gradient(ellipse 30% 55% at 62% 54%, rgba(255,60,170,.9), transparent 70%),
+      radial-gradient(ellipse 26% 50% at 84% 48%, rgba(60,100,255,.85), transparent 72%);
+    filter:blur(36px); opacity:.92; pointer-events:none; z-index:1;
+    animation: bandShift 12s ease-in-out infinite alternate, hueCycle 16s linear infinite;
+    mix-blend-mode:screen;
+  }
+
+  @keyframes bandShift{
+    0%   { transform:translateY(-50%) rotate(-3deg) translateX(-4%) scaleY(1); }
+    50%  { transform:translateY(-50%) rotate(-1.2deg) translateX(4%) scaleY(1.12); }
+    100% { transform:translateY(-50%) rotate(-4.5deg) translateX(-2%) scaleY(0.96); }
+  }
+  @keyframes hueCycle{
+    0%   { filter:blur(36px) hue-rotate(0deg) saturate(1.1); }
+    25%  { filter:blur(36px) hue-rotate(28deg) saturate(1.25); }
+    50%  { filter:blur(38px) hue-rotate(-24deg) saturate(1.15); }
+    75%  { filter:blur(36px) hue-rotate(46deg) saturate(1.3); }
+    100% { filter:blur(36px) hue-rotate(0deg) saturate(1.1); }
+  }
+
+  .fog{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 35% at 50% 56%, rgba(80,40,140,.35), transparent 70%),
+      radial-gradient(ellipse 30% 25% at 12% 70%, rgba(255,60,160,.16), transparent 70%),
+      radial-gradient(ellipse 30% 25% at 90% 64%, rgba(255,60,160,.15), transparent 70%);
+    z-index:0; pointer-events:none;
+    animation: fogPulse 10s ease-in-out infinite alternate;
+  }
+  @keyframes fogPulse{
+    0%{ opacity:.85; filter:hue-rotate(0deg); }
+    100%{ opacity:1; filter:hue-rotate(-18deg); }
+  }
+
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,.86) 0%, transparent 20%, transparent 70%, rgba(0,0,0,.95) 100%);
+    z-index:7; pointer-events:none;
+  }
+
+  .corner{ position:absolute; top:40px; left:0; z-index:12; font-size:12px; letter-spacing:.06em; }
+  .top-left{ color:#d8d8de; font-weight:500; line-height:1.7; }
+  .top-left .line1{ color:#fff; font-weight:700; font-size:13px; }
+  .top-left .line2{ color:#9a9aa3; font-size:11px; letter-spacing:.12em; }
+
+  .headline-block{ position:absolute; top:150px; left:0; z-index:12; max-width:820px; }
+  .eyebrow{
+    font-size:12px; letter-spacing:.1em; color:#ff7a4d;
+    font-weight:600; margin-bottom:16px;
+  }
+  .headline-block h1{
+    font-size:clamp(40px, 5.8vw, 82px); line-height:1.08; font-weight:800;
+    letter-spacing:-.02em; color:#fff;
+  }
+  .lede{
+    margin-top:20px; font-size:13.5px; line-height:1.7; color:#c9c9d1;
+    max-width:none; white-space:nowrap;
+  }
+
+  .stat{ position:absolute; top:150px; right:0; z-index:12; width:280px; }
+  .stat-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .arrow{ font-size:26px; line-height:1; color:#b9b9c2; font-weight:300; margin-top:6px; }
+  .percent{ font-size:clamp(44px,4.6vw,64px); font-weight:800; letter-spacing:-.04em; line-height:1; color:#fff; }
+  .stat-label{ margin-top:14px; font-size:11px; letter-spacing:.12em; font-weight:700; color:#e4e4ea; }
+  .stat-desc{
+    margin-top:10px; font-size:12px; line-height:1.55; color:#9d9da6;
+    max-width:none; white-space:nowrap;
+  }
+
+  .stat-number-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .stat-projects {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: #b9b9c2;
+    text-transform: uppercase;
+  }
+
+  /* ---------- 横排卡片舞台：10 个作品无限循环 ---------- */
+  .cards-wrap{
+    position:absolute; left:0; right:0; top:52%; transform:translateY(-50%); z-index:9;
+    display:flex; align-items:center; justify-content:flex-start;
+    gap:clamp(14px, 1.8vw, 28px);
+    padding: 96px calc(50vw - clamp(120px, 12vw, 215px)) 48px;
+    min-height:480px; perspective:1600px;
+    overflow-x:auto; overflow-y:visible;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    pointer-events:auto; cursor:grab; box-sizing:content-box;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .cards-wrap::-webkit-scrollbar{ display:none; }
+  .cards-wrap.dragging{
+    cursor:grabbing;
+    user-select:none;
+  }
+  .cards-wrap.dragging .card-shell{
+    pointer-events:none;
+  }
+
+  .card-shell{
+    pointer-events:auto; position:relative;
+    flex: 0 0 clamp(240px, 24vw, 430px);
+    aspect-ratio:16/10.5; transform-style:preserve-3d;
+    will-change:transform, opacity;
+    transition: transform .35s ease-out, opacity .35s ease-out;
+  }
+
+  .card3d{
+    position:absolute; inset:0;
+    border-radius:18px;
+    overflow:hidden;
+    border:1.5px solid transparent;
+    background:
+      linear-gradient(#111,#111) padding-box,
+      linear-gradient(135deg,
+        #f4f4f4 0%,
+        #8c8c8c 16%,
+        #ffffff 32%,
+        #6f6f6f 50%,
+        #e2e2e2 68%,
+        #7c7c7c 84%,
+        #f5f5f5 100%) border-box;
+    box-shadow:
+      0 30px 60px rgba(0,0,0,.78),
+      0 0 0 1px rgba(255,255,255,.05) inset,
+      0 0 42px rgba(200,202,208,.16);
+    transform-style:preserve-3d; will-change:transform;
+    animation: floatCard var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+    transition: box-shadow .5s, filter .5s;
+    cursor:pointer;
+  }
+
+  @keyframes floatCard{
+    0%{ transform: translate3d(0, var(--y0, -10px), 0) rotateX(4deg) rotateZ(var(--rz0, -2deg)) scale(1); }
+    50%{ transform: translate3d(var(--x1, 6px), var(--y1, 14px), var(--z1, 20px)) rotateX(calc(4deg + var(--rx1, 2deg))) rotateZ(var(--rz1, 2deg)) scale(1.02); }
+    100%{ transform: translate3d(var(--x2, -6px), var(--y2, -16px), var(--z2, -10px)) rotateX(calc(4deg - var(--rx2, 2deg))) rotateZ(var(--rz2, -1deg)) scale(0.985); }
+  }
+
+  .card-shell.is-hover .card3d{ animation-play-state:paused; animation:none; }
+
+  .card-glow{
+    position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.3), rgba(255,255,255,.06) 32%, transparent 60%);
+    mix-blend-mode:screen;
+  }
+  .card-shell.is-hover .card-glow{ opacity:1; }
+
+  .card-shell:hover .card3d{
+    box-shadow:
+      0 50px 100px rgba(0,0,0,.88),
+      0 0 80px rgba(210,214,222,.35);
+  }
+  .card-shell:hover{ z-index:30; }
+
+  .card3d img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:saturate(.95) contrast(1.05);
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+    position:relative; z-index:1;
+    pointer-events:none;
+    draggable:false;
+    -webkit-user-drag:none;
+  }
+  .card-shell:hover .card3d img{ transform:scale(1.05); }
+
+  .card-caption{
+    position:absolute; left:14px; bottom:12px; font-size:11px;
+    color:rgba(255,255,255,.85); letter-spacing:.04em;
+    text-shadow:0 1px 6px rgba(0,0,0,.85); z-index:6;
+    pointer-events:none;
+  }
+
+  .play{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:64px; height:64px; border-radius:16px; background:rgba(255,255,255,.92);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.5); z-index:7;
+    pointer-events:none;
+  }
+  .play::after{
+    content:""; width:0; height:0;
+    border-left:18px solid #111; border-top:11px solid transparent; border-bottom:11px solid transparent;
+    margin-left:4px;
+  }
+
+  .watermark{
+    position:absolute; z-index:2; font-weight:800; letter-spacing:-.04em; line-height:.85;
+    color:rgba(255,255,255,.055); text-transform:uppercase;
+    user-select:none; pointer-events:none; white-space:nowrap;
+  }
+  .wm-left{ left:-10px; bottom:36px; font-size:clamp(78px, 12.5vw, 185px); }
+  .wm-right{ right:-10px; bottom:10px; font-size:clamp(78px, 12.5vw, 185px); }
+
+  .bottom-left{
+    position:absolute; left:0; bottom:24px; z-index:12;
+    font-size:12px; line-height:1.9; color:#9a9aa3;
+  }
+  .bottom-left .scroll{ display:inline-flex; align-items:center; gap:8px; color:#c9c9d1; }
+  .scroll-dot{
+    width:6px; height:6px; border-radius:50%;
+    border:1px solid #c9c9d1; display:inline-block;
+  }
+
+  .bottom-right{
+    position:absolute; right:0; bottom:68px; z-index:12;
+    width:225px; text-align:right; font-size:11.5px; line-height:1.6; color:#b5b5be;
+  }
+
+  /* ================= 作品列表区（白底） ================= */
+  .archive-section{ background:var(--paper); color:var(--ink); position:relative; }
+  .archive-head{ max-width:1280px; margin:0 auto; padding:72px 44px 0; }
+  .archive-kicker{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    font-size:11px; letter-spacing:.14em; font-weight:700;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .archive-kicker .dot{
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background:var(--warn); margin-right:8px; vertical-align:middle;
+  }
+
+  .archive-hero{
+    display:grid; grid-template-columns: 1fr 340px; gap:40px; align-items:end;
+    margin-top:26px; padding-bottom:28px;
+  }
+  .archive-hero h2{
+    font-size:clamp(30px, 4.4vw, 54px); line-height:1.16;
+    font-weight:800; letter-spacing:-.02em; color:#111;
+  }
+  .archive-hero p{
+    margin-top:16px; font-size:13px; line-height:1.75;
+    color:var(--muted); max-width:620px;
+  }
+  .archive-count{
+    text-align:right; font-size:12px; letter-spacing:.04em;
+    color:var(--muted); line-height:1.7;
+  }
+  .archive-count strong{
+    display:block; font-size:34px; font-weight:800;
+    letter-spacing:-.03em; color:#111; line-height:1.1; margin-bottom:4px;
+  }
+
+  .filter-wrap{
+    margin-top:10px; padding-top:10px; padding-bottom:14px;
+  }
+  .filter-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .filter-bar .label{
+    font-size:11px; letter-spacing:.12em; font-weight:700;
+    color:var(--soft); margin-right:4px;
+  }
+  .filter-btn{
+    border:1px solid var(--line); background:#fff; color:#4a4a4a;
+    font-size:12px; letter-spacing:.04em; padding:8px 14px;
+    border-radius:999px; cursor:pointer; transition:.2s; font-family:inherit;
+  }
+  .filter-btn:hover{ border-color:#cfcfcf; color:#111; }
+  .filter-btn.active{ background:#141414; border-color:#141414; color:#fff; }
+
+  .work-section{ max-width:1280px; margin:0 auto; padding:30px 44px 100px; }
+  .work-body{ display:grid; grid-template-columns: 220px 1fr; gap:44px; align-items:start; }
+
+  .index-side{ position:sticky; top:32px; padding-top:6px; }
+  .index-list{ list-style:none; display:flex; flex-direction:column; gap:9px; margin-bottom:30px; }
+  .index-list button{
+    background:none; border:none; padding:0; cursor:pointer;
+    color:#8b8b8b; text-align:left; font-family:inherit;
+    font-size:12px; letter-spacing:.04em; line-height:1.4;
+    transition:color .2s; display:block; width:100%;
+  }
+  .index-list button:hover{ color:#111; }
+  .index-list button.active{ color:#111; font-weight:700; }
+  .index-list .idx-num{ color:#c2c2c2; font-size:10px; margin-right:6px; font-variant-numeric:tabular-nums; }
+  .index-note{
+    font-size:11px; line-height:1.7; color:var(--soft);
+    border-top:1px solid var(--line); padding-top:16px;
+  }
+
+  .zone-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding-bottom:14px; margin-bottom:22px; border-bottom:1px solid var(--line);
+  }
+  .zone-head h3{ font-size:16px; font-weight:700; letter-spacing:-.01em; color:#111; }
+  .zone-head .zone-desc{ font-size:12px; color:var(--soft); }
+
+  .work-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:30px 20px; }
+
+  .work-item{ display:flex; flex-direction:column; text-decoration:none; color:inherit; cursor:pointer; }
+
+  .work-thumb{
+    position:relative; overflow:hidden; background:#e9e7e2; aspect-ratio:4/3.2;
+    border:1px solid var(--line);
+  }
+  .work-thumb img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:grayscale(.08) contrast(1.02);
+    transition:transform .7s cubic-bezier(.22,1,.36,1), filter .5s;
+  }
+  .work-item:hover .work-thumb img{ transform:scale(1.05); filter:grayscale(0); }
+
+  .work-info{ padding-top:10px; }
+  .work-title{ font-size:13px; font-weight:700; letter-spacing:.01em; color:#1a1a1a; line-height:1.4; }
+  .work-meta{ margin-top:4px; font-size:11px; color:var(--soft); letter-spacing:.03em; }
+
+  .empty-state{
+    display:none; border:1px dashed var(--line); border-radius:8px;
+    padding:46px 24px; text-align:center; color:var(--soft);
+    font-size:12.5px; line-height:1.8; background:#fff;
+  }
+  .empty-state.show{ display:block; }
+
+  /* ================= 作品详情页 ================= */
+  .detail-overlay{
+    position:fixed; inset:0; z-index:120;
+    background:var(--paper); color:var(--ink);
+    overflow-y:auto;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateY(12px);
+    transition:opacity .35s ease, transform .35s ease, visibility .35s;
+  }
+  .detail-overlay.show{
+    opacity:1; visibility:visible; pointer-events:auto;
+    transform:translateY(0);
+  }
+
+  .detail-inner{ max-width:1180px; margin:0 auto; padding:34px 44px 100px; }
+
+  .detail-topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:32px;
+  }
+
+  .back-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line); background:#fff; color:#333;
+    font-size:12px; letter-spacing:.04em; padding:9px 16px;
+    border-radius:999px; cursor:pointer; transition:.2s; font-family:inherit;
+  }
+  .back-btn:hover{ border-color:#111; color:#111; }
+
+  .detail-kicker{
+    font-size:11px; letter-spacing:.14em; font-weight:700;
+    color:var(--muted); text-transform:uppercase;
+  }
+
+  .detail-cover{
+    width:100%; overflow:hidden; background:#e9e7e2;
+    border:1px solid var(--line); aspect-ratio:16/8.6;
+  }
+  .detail-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .detail-title-row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:20px; flex-wrap:wrap;
+    padding:22px 0 18px; border-bottom:1px solid var(--line);
+  }
+
+  .detail-title-row h2{
+    font-size:clamp(26px, 3.6vw, 44px); font-weight:800;
+    letter-spacing:-.02em; color:#111; text-transform:uppercase;
+  }
+
+  .detail-year{
+    font-size:13px; letter-spacing:.08em; color:var(--soft);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .detail-grid{
+    display:grid; grid-template-columns: 1.5fr 1fr;
+    gap:56px; padding-top:30px;
+  }
+
+  .detail-section-label{
+    font-size:10px; letter-spacing:.14em; font-weight:700;
+    color:var(--soft); text-transform:uppercase; margin-bottom:10px;
+  }
+
+  .detail-intro{ font-size:14px; line-height:1.95; color:#3d3d3d; }
+  .detail-intro p + p{ margin-top:14px; }
+
+  .detail-meta-list{ display:flex; flex-direction:column; gap:18px; }
+
+  .detail-meta-item{ padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .detail-meta-item:last-child{ border-bottom:none; }
+
+  .detail-meta-key{
+    font-size:10px; letter-spacing:.14em; font-weight:700;
+    color:var(--soft); text-transform:uppercase; margin-bottom:6px;
+  }
+
+  .detail-meta-val{ font-size:13px; line-height:1.7; color:#1d1d1d; }
+
+  .detail-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .detail-tag{
+    font-size:11px; padding:5px 10px;
+    border:1px solid var(--line); border-radius:999px;
+    color:#666; background:#fff;
+  }
+
+  .detail-next{
+    margin-top:56px; padding-top:24px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:20px; flex-wrap:wrap;
+  }
+  .detail-next .next-label{
+    font-size:11px; letter-spacing:.12em; color:var(--soft); font-weight:700;
+  }
+  .detail-next button{
+    border:none; background:none; font-family:inherit;
+    font-size:18px; font-weight:800; color:#111; cursor:pointer;
+    letter-spacing:-.01em; display:inline-flex; align-items:center; gap:10px;
+  }
+  .detail-next button:hover{ color:var(--warn); }
+
+  /* ================= 页尾（黑色） ================= */
+  .site-footer{
+    background:#000;
+    color:#9a9aa3;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:56px 44px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .footer-inner{
+    max-width:1280px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .footer-brand h3{
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.02em;
+    margin-bottom:12px;
+  }
+  .footer-brand .sub{
+    font-size:11px;
+    letter-spacing:.14em;
+    color:#7a7a83;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .footer-brand p{
+    font-size:12.5px;
+    line-height:1.85;
+    color:#9a9aa3;
+    max-width:340px;
+  }
+  .footer-col h4{
+    font-size:11px;
+    letter-spacing:.14em;
+    font-weight:700;
+    color:#e4e4ea;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .footer-col ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .footer-col li{
+    font-size:12.5px;
+    line-height:1.6;
+    color:#9a9aa3;
+  }
+  .footer-col a{
+    color:#9a9aa3;
+    text-decoration:none;
+    transition:color .2s;
+  }
+  .footer-col a:hover{ color:#fff; }
+
+  .footer-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    padding-top:22px;
+    font-size:11px;
+    letter-spacing:.04em;
+    color:#6f6f78;
+  }
+  .footer-bottom .links{
+    display:flex;
+    gap:20px;
+  }
+  .footer-bottom a{
+    color:#6f6f78;
+    text-decoration:none;
+    transition:color .2s;
+  }
+  .footer-bottom a:hover{ color:#c9c9d1; }
+
+  /* ================= 响应式 ================= */
+  @media (max-width: 1100px){
+    .hero-inner{ padding:0 24px; }
+    .cards-wrap{ gap:12px; padding: 80px calc(50vw - clamp(100px, 18vw, 190px)) 40px; }
+    .card-shell{ flex: 0 0 clamp(200px, 34vw, 340px); }
+    .archive-hero{ grid-template-columns:1fr 260px; }
+    .work-body{ grid-template-columns: 200px 1fr; gap:30px; }
+    .detail-grid{ grid-template-columns:1fr; gap:34px; }
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:30px; }
+  }
+
+  @media (max-width: 820px){
+    .hero{ min-height:860px; }
+    .hero-inner{ padding:0 20px; }
+    .stat{ right:0; top:130px; width:210px; }
+    .headline-block{ top:130px; left:0; }
+    .corner{ top:24px; left:0; }
+    .cards-wrap{ top:56%; gap:10px; padding: 72px calc(50vw - 36vw) 36px; }
+    .card-shell{ flex: 0 0 72vw; max-width:360px; }
+    .bottom-right{ display:none; }
+    .lede, .stat-desc{ white-space:normal; }
+
+    .archive-head{ padding:48px 20px 0; }
+    .archive-hero{ grid-template-columns:1fr; gap:18px; align-items:start; }
+    .archive-count{ text-align:left; }
+    .work-section{ padding:26px 20px 70px; }
+    .work-body{ grid-template-columns:1fr; gap:26px; }
+    .index-side{ position:static; }
+    .work-grid{ grid-template-columns:repeat(2, 1fr); gap:22px 12px; }
+
+    .detail-inner{ padding:22px 20px 70px; }
+
+    .site-footer{ padding:44px 20px 32px; }
+    .footer-grid{ grid-template-columns:1fr; gap:26px; }
+  }
+
+  @media (max-width: 520px){
+    .work-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="fog"></div>
+    <div class="light-band"></div>
+    <div class="light-flow"></div>
+
+    <div class="hero-inner">
+      <div class="corner top-left">
+        <div class="line1">项目制教学成果平台</div>
+        <div class="line2">MYCC · CREATIVE DESIGN</div>
+      </div>
+
+      <div class="headline-block">
+        <div class="eyebrow">绵阳城市学院 · 创意设计学院</div>
+        <h1>让成果，<br>有迹可循。</h1>
+        <p class="lede">
+          不只展示最后一张作品，更呈现任务、过程、评审、修改、交付与确认。
+        </p>
+      </div>
+
+      <div class="stat">
+        <div class="stat-top">
+          <span class="arrow">↗</span>
+          <div class="stat-number-row">
+            <span class="percent" id="heroCount">7</span>
+            <span class="stat-projects">PROJECTS</span>
+          </div>
+        </div>
+        <div class="stat-label">PROJECT-BASED LEARNING ARCHIVE</div>
+        <p class="stat-desc">
+          展示不是终点，意见必须回到下一次教学。
+        </p>
+      </div>
+
+      <div class="bottom-left">
+        项目任务 / 过程留痕 / 公开研讨。<br>
+        <span class="scroll"><span class="scroll-dot"></span> Scroll to explore more</span>
+      </div>
+
+      <div class="bottom-right">
+        From first sketch to interactive portfolio: frame the work, sharpen the narrative, make every card earn attention.
+      </div>
+    </div>
+
+    <!-- 10 个作品，左右循环 -->
+    <div class="cards-wrap" id="cardsWrap"></div>
+
+    <div class="watermark wm-left">Portfolio</div>
+    <div class="watermark wm-right">Design</div>
+  </section>
+
+  <!-- ================= 作品列表板块 ================= -->
+  <section class="archive-section" id="work">
+
+    <header class="archive-head">
+      <div class="archive-kicker">
+        <span><span class="dot"></span>Project Archive / 项目成果库</span>
+        <span>演示项目明确标注 · 提交项目审核后公开 · 讨论与回应审核后显示</span>
+      </div>
+
+      <div class="archive-hero">
+        <div>
+          <h2>从一张作品，<br>进入一次完整交付。</h2>
+          <p>
+            审核公开成果与结构演示项目分区展示。沿证据尺查看任务、初稿、评审、修改、交付与确认，
+            不把演示内容当作真实学院成果。
+          </p>
+        </div>
+        <div class="archive-count">
+          <strong id="countDisplay">0 / 7</strong>
+          <span id="countText">找到 0 个审核项目与 7 个演示项目</span>
+        </div>
+      </div>
+
+      <div class="filter-wrap">
+        <div class="filter-bar" id="filterBar">
+          <span class="label">筛选</span>
+          <button class="filter-btn active" data-filter="all">全部作品</button>
+          <button class="filter-btn" data-filter="enterprise">企业真实项目</button>
+          <button class="filter-btn" data-filter="course">课程项目</button>
+          <button class="filter-btn" data-filter="service">社会服务项目</button>
+          <button class="filter-btn" data-filter="cross">跨专业项目</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="work-section">
+      <div class="work-body">
+
+        <aside class="index-side">
+          <ul class="index-list" id="majorIndexList">
+            <li><button class="active" data-major="all"><span class="idx-num">00</span>全部专业</button></li>
+            <li><button data-major="产品设计"><span class="idx-num">01</span>产品设计</button></li>
+            <li><button data-major="新媒体艺术"><span class="idx-num">02</span>新媒体艺术</button></li>
+            <li><button data-major="艺术设计学"><span class="idx-num">03</span>艺术设计学</button></li>
+            <li><button data-major="风景园林"><span class="idx-num">04</span>风景园林</button></li>
+            <li><button data-major="城乡规划"><span class="idx-num">05</span>城乡规划</button></li>
+            <li><button data-major="智能工程与创意设计"><span class="idx-num">06</span>智能工程与创意设计</button></li>
+            <li><button data-major="数字媒体技术"><span class="idx-num">07</span>数字媒体技术</button></li>
+          </ul>
+
+          <div class="index-note">
+            结构演示项目用于理解平台展示方式，不作为学院真实成果。
+          </div>
+        </aside>
+
+        <section>
+          <div class="zone-head">
+            <h3 id="zoneTitle">产品设计</h3>
+            <span class="zone-desc">用于理解平台展示方式，不作为学院真实成果</span>
+          </div>
+
+          <div class="work-grid" id="workGrid"></div>
+
+          <div class="empty-state" id="emptyState">
+            目前没有符合条件的项目。<br>
+            请切换分类或专业查看。
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </section>
+
+  <!-- ================= 页尾 ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <h3>绵阳城市学院 · 创意设计学院</h3>
+          <div class="sub">MYCC · CREATIVE DESIGN</div>
+          <p>
+            项目制教学成果平台，围绕真实任务展开课程设计与实践交付，
+            让任务、过程、评审、修改、交付与确认都有迹可循。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>学院专业</h4>
+          <ul>
+            <li>产品设计</li>
+            <li>新媒体艺术</li>
+            <li>艺术设计学</li>
+            <li>风景园林</li>
+            <li>城乡规划</li>
+            <li>智能工程与创意设计</li>
+            <li>数字媒体技术</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>平台导航</h4>
+          <ul>
+            <li><a href="#work">项目成果库</a></li>
+            <li><a href="#work">结构演示项目</a></li>
+            <li><a href="#work">专题展览</a></li>
+            <li><a href="#work">教学研讨</a></li>
+            <li><a href="#work">项目工作台</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>联系与地址</h4>
+          <ul>
+            <li>四川省绵阳市游仙区</li>
+            <li>绵阳城市学院 · 创意设计学院</li>
+            <li>教学办公室：设计楼 A 区</li>
+            <li>邮箱：creative@mycc.edu.cn</li>
+            <li>电话：0816-0000000</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2024 绵阳城市学院 创意设计学院 · 项目制教学成果平台</span>
+        <div class="links">
+          <a href="#work">项目成果</a>
+          <a href="#work">专题展览</a>
+          <a href="#work">关于平台</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 作品详情页 ================= -->
+  <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+    <div class="detail-inner">
+
+      <div class="detail-topbar">
+        <button class="back-btn" id="backBtn">← 返回作品列表</button>
+        <div class="detail-kicker">PROJECT DETAIL / 作品详情</div>
+      </div>
+
+      <div class="detail-cover">
+        <img id="detailImg" src="" alt="">
+      </div>
+
+      <div class="detail-title-row">
+        <h2 id="detailTitle">—</h2>
+        <span class="detail-year" id="detailYear">—</span>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <div class="detail-section-label">项目介绍</div>
+          <div class="detail-intro" id="detailIntro"></div>
+        </div>
+
+        <div>
+          <div class="detail-section-label">项目信息</div>
+          <div class="detail-meta-list">
+            <div class="detail-meta-item">
+              <div class="detail-meta-key">所属专业</div>
+              <div class="detail-meta-val" id="detailMajor">—</div>
+            </div>
+            <div class="detail-meta-item">
+              <div class="detail-meta-key">对应课程</div>
+              <div class="detail-meta-val" id="detailCourse">—</div>
+            </div>
+            <div class="detail-meta-item">
+              <div class="detail-meta-key">项目团队</div>
+              <div class="detail-meta-val" id="detailTeam">—</div>
+            </div>
+            <div class="detail-meta-item">
+              <div class="detail-meta-key">指导教师</div>
+              <div class="detail-meta-val" id="detailTeacher">—</div>
+            </div>
+            <div class="detail-meta-item">
+              <div class="detail-meta-key">项目标签</div>
+              <div class="detail-tags" id="detailTags"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-next">
+        <span class="next-label">NEXT PROJECT</span>
+        <button id="nextBtn">下一件作品 →</button>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  /* ================= 1. 来源页面的 7 个演示作品 ================= */
+  const heroCardsData = [
+    { img: "images/brand-grid.webp", caption: "山野有茶｜地方茶饮品牌视觉设计" },
+    { img: "images/brand-guidelines.webp", caption: "一盒之间｜可持续包装系统设计" },
+    { img: "images/community-section.webp", caption: "共同舞台｜社区公共空间更新" },
+    { img: "images/digital-landscape.webp", caption: "流动的风景｜数字光影交互叙事" },
+    { img: "images/digital-gallery.webp", caption: "共生档案｜数字展陈体验设计" },
+    { img: "images/community-space.webp", caption: "附近的发生｜街区第三空间策划" },
+    { img: "images/digital-landscape.webp", caption: "感知之物｜智能交互产品原型" }
+  ];
+
+  const projects = [
+    {
+      id: "brand-tea",
+      title: "山野有茶｜地方茶饮品牌视觉设计",
+      year: "2026 秋季",
+      cat: "enterprise",
+      major: "艺术设计学",
+      img: "images/brand-grid.webp",
+      type: "demo",
+      course: "品牌视觉设计（演示课程）",
+      team: "学生项目组 A（演示）",
+      teacher: "课程组（演示）",
+      tags: ["品牌视觉","地方文化","完整展线"],
+      intro: "从真实需求到视觉系统的六次留痕。从地方茶饮的消费场景出发，完成品牌识别、包装与基础传播物料的一次完整交付。\n\n核心挑战：把企业模糊的“年轻一点”转化为可讨论、可验证的设计任务。\n\n交付说明：演示交付包括品牌标志、包装系列、菜单与基础传播模板；正式展示时应附实际交付清单和可公开文件。\n\n确认说明（教师确认）：演示确认记录仅用于展示信息结构。正式确认应写明确认人、确认时间、确认版本和具体意见，不把“收到成果”写成“商业采用”。"
+    },
+    {
+      id: "package-system",
+      title: "一盒之间｜可持续包装系统设计",
+      year: "2026 秋季",
+      cat: "course",
+      major: "产品设计",
+      img: "images/brand-guidelines.webp",
+      type: "demo",
+      course: "产品系统设计（演示课程）",
+      team: "学生项目组 B（演示）",
+      teacher: "课程组（演示）",
+      tags: ["包装设计","可持续","系统思维"],
+      intro: "在结构、信息与使用体验之间寻找平衡。围绕包装信息层级、开启方式和材料使用展开方案推演，形成一套可持续包装概念。\n\n核心挑战：如何把环保理念转化为可讨论的结构与使用决策，而非停留在视觉口号。\n\n交付说明：演示交付为包装结构草案、信息规范和场景效果图，实际材料待课程项目接入。\n\n确认说明（待确认）：当前为待确认演示项目，不显示外部认可或实际应用结论。"
+    },
+    {
+      id: "community-stage",
+      title: "共同舞台｜社区公共空间更新",
+      year: "2026 春季",
+      cat: "service",
+      major: "风景园林",
+      img: "images/community-section.webp",
+      type: "demo",
+      course: "公共空间设计（演示课程）",
+      team: "跨年级项目组（演示）",
+      teacher: "联合指导组（演示）",
+      tags: ["社区营造","公共空间","调研"],
+      intro: "从空间图纸走向公共生活。以社区交往与公共活动为线索，呈现调研、概念、评审和空间方案的演进过程。\n\n核心挑战：如何把不同使用者的需求转化为可比较的空间方案。\n\n交付说明：演示交付包括社区调研摘要、空间节点设计和活动场景建议。\n\n确认说明（外部确认）：演示外部确认结构，正式使用时应公开确认主体及其职责，不公开不必要的个人信息。"
+    },
+    {
+      id: "digital-light",
+      title: "流动的风景｜数字光影交互叙事",
+      year: "2026 秋季",
+      cat: "cross",
+      major: "新媒体艺术",
+      img: "images/digital-landscape.webp",
+      type: "demo",
+      course: "交互媒体创作（演示课程）",
+      team: "艺术与技术人员组（演示）",
+      teacher: "跨专业课程组（演示）",
+      tags: ["数字艺术","交互体验","跨专业"],
+      intro: "让观众行为成为作品的一部分。通过投影、传感与生成视觉构建互动场景，记录艺术表达和技术测试的双向修改。\n\n核心挑战：如何让交互机制服务叙事，而不是成为与内容无关的技术效果。\n\n交付说明：演示交付包括交互脚本、测试记录、现场视频与运行说明。\n\n确认说明（教师确认）：演示采用教师确认状态；正式项目可增加技术运行与现场体验两类确认。"
+    },
+    {
+      id: "living-archive",
+      title: "共生档案｜数字展陈体验设计",
+      year: "2026 春季",
+      cat: "course",
+      major: "数字媒体技术",
+      img: "images/digital-gallery.webp",
+      type: "demo",
+      course: "数字展陈设计（演示课程）",
+      team: "学生项目组 C（演示）",
+      teacher: "课程组（演示）",
+      tags: ["数字展陈","信息体验","原型测试"],
+      intro: "把观看转变为探索。围绕数字内容的组织、导览与现场交互，展示从信息架构到可运行原型的过程。\n\n核心挑战：怎样让技术运行、内容理解与空间体验形成同一条证据链。\n\n交付说明：演示交付为信息架构、交互原型、测试记录和展陈运行说明。\n\n确认说明（待确认）：当前为待确认演示项目，保留待补材料提示。"
+    },
+    {
+      id: "third-place",
+      title: "附近的发生｜街区第三空间策划",
+      year: "2026 春季",
+      cat: "service",
+      major: "城乡规划",
+      img: "images/community-space.webp",
+      type: "demo",
+      course: "社区规划工作坊（演示课程）",
+      team: "社区观察小组（演示）",
+      teacher: "工作坊导师组（演示）",
+      tags: ["社区规划","田野调研","公共性"],
+      intro: "从空间供给到社区关系设计。从街区日常活动与空间使用观察出发，形成第三空间更新策略和分阶段实施建议。\n\n核心挑战：如何避免只从空间形态出发，而忽略真实使用者的行为与时间差异。\n\n交付说明：演示交付为行为地图、问题清单、空间策略与活动机制建议。\n\n确认说明（教师确认）：演示教师确认记录，正式项目应补充调研对象反馈或外部评审意见。"
+    },
+    {
+      id: "smart-object",
+      title: "感知之物｜智能交互产品原型",
+      year: "2026 秋季",
+      cat: "cross",
+      major: "智能工程与创意设计",
+      img: "images/digital-landscape.webp",
+      type: "demo",
+      course: "智能产品创新（演示课程）",
+      team: "设计工程联合组（演示）",
+      teacher: "联合指导组（演示）",
+      tags: ["智能产品","原型","用户测试"],
+      intro: "技术、造型与使用任务的协同验证。以可感知、可操作的实体原型为载体，呈现需求、功能、外观与测试的协同迭代。\n\n核心挑战：怎样把功能可实现性与设计体验放进同一个项目评价体系。\n\n交付说明：演示交付为需求定义、功能原型、外观方案和分轮测试记录。\n\n确认说明（待确认）：当前为待确认演示项目，不对功能成熟度或市场价值作结论。"
+    }
+  ];
+
+  /* ================= 2. 头图 7 张卡片：首尾循环 ================= */
+  const wrap = document.getElementById('cardsWrap');
+
+  function buildCardHTML(d, cloneIndex) {
+    return `
+      <div class="card-shell" data-clone="${cloneIndex}">
+        <div class="card3d">
+          <img src="${d.img}" alt="" draggable="false">
+          <div class="card-glow"></div>
+          <div class="card-caption">${d.caption}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* 首尾各复制 7 个，形成无缝循环 */
+  const repeated = [...heroCardsData, ...heroCardsData, ...heroCardsData];
+  wrap.innerHTML = repeated.map((d, i) => buildCardHTML(d, i)).join('');
+
+  const shells = document.querySelectorAll('.card-shell');
+  const cardEls = document.querySelectorAll('.card3d');
+  const rand = (min, max) => +(Math.random() * (max - min) + min).toFixed(2);
+
+  cardEls.forEach(card => {
+    card.style.setProperty('--dur',   rand(6, 11) + 's');
+    card.style.setProperty('--delay', (-rand(0, 6)) + 's');
+    card.style.setProperty('--y0',    rand(-14, -4) + 'px');
+    card.style.setProperty('--x1',    rand(-8, 8) + 'px');
+    card.style.setProperty('--y1',    rand(8, 20) + 'px');
+    card.style.setProperty('--z1',    rand(10, 30) + 'px');
+    card.style.setProperty('--rx1',   rand(1, 4) + 'deg');
+    card.style.setProperty('--rz0',   rand(-3, 3) + 'deg');
+    card.style.setProperty('--rz1',   rand(-2.5, 2.5) + 'deg');
+    card.style.setProperty('--x2',    rand(-8, 8) + 'px');
+    card.style.setProperty('--y2',    rand(-20, -6) + 'px');
+    card.style.setProperty('--z2',    rand(-16, 6) + 'px');
+    card.style.setProperty('--rx2',   rand(1, 3) + 'deg');
+    card.style.setProperty('--rz2',   rand(-2.5, 2.5) + 'deg');
+  });
+
+  function updateDepth() {
+    const vw = window.innerWidth;
+    const centerX = vw / 2;
+    const maxDist = vw * 0.55;
+
+    shells.forEach((shell) => {
+      if (shell.classList.contains('is-hover')) return;
+
+      const rect = shell.getBoundingClientRect();
+      const cardCenterX = rect.left + rect.width / 2;
+      const dist = Math.abs(cardCenterX - centerX);
+      const norm = Math.min(dist / maxDist, 1);
+
+      const scale = 1.50 - Math.pow(norm, 1.35) * 0.95;
+      const translateY = norm * norm * 26;
+      const rotateY = (cardCenterX < centerX ? 1 : -1) * norm * 8;
+      const opacity = 1 - norm * 0.35;
+
+      shell.style.transform =
+        `translateY(${translateY}px) rotateY(${rotateY}deg) scale(${scale})`;
+      shell.style.opacity = opacity;
+      shell.style.zIndex = Math.round((1 - norm) * 100);
+    });
+  }
+
+  updateDepth();
+  window.addEventListener('resize', updateDepth);
+
+  /* 循环连接：滚动到首尾时自动跳到中间那组 */
+  const groupWidth = () => {
+    const first = wrap.querySelectorAll('.card-shell')[0];
+    if (!first) return 0;
+    const gap = parseFloat(getComputedStyle(wrap).gap) || 0;
+    const count = heroCardsData.length;
+    return (first.getBoundingClientRect().width + gap) * count;
+  };
+
+  function normalizeScroll() {
+    const w = groupWidth();
+    if (!w) return;
+    const min = w * 0.5;
+    const max = w * 1.5;
+    if (wrap.scrollLeft < min) wrap.scrollLeft += w;
+    else if (wrap.scrollLeft > max) wrap.scrollLeft -= w;
+  }
+
+  wrap.addEventListener('scroll', () => {
+    normalizeScroll();
+    updateDepth();
+  }, { passive: true });
+
+  /* 卡片 hover 交互 */
+  shells.forEach(shell => {
+    const card = shell.querySelector('.card3d');
+    const glow = shell.querySelector('.card-glow');
+
+    shell.addEventListener('mouseenter', () => {
+      shell.classList.add('is-hover');
+      card.style.animation = 'none';
+    });
+
+    shell.addEventListener('mousemove', (e) => {
+      const rect = shell.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const nx = px - 0.5;
+      const ny = py - 0.5;
+
+      const MAX_TILT = 16;
+      const rotateY = -nx * MAX_TILT * 2;
+      const rotateX =  ny * MAX_TILT * 2;
+      const baseScale = 1.06 + (1 - Math.abs(nx) - Math.abs(ny)) * 0.04;
+
+      card.style.transform = `
+        translate3d(${nx * 10}px, ${ny * 10}px, 40px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        scale(${baseScale})
+      `;
+
+      if (glow) {
+        glow.style.setProperty('--mx', (px * 100) + '%');
+        glow.style.setProperty('--my', (py * 100) + '%');
+      }
+    });
+
+    shell.addEventListener('mouseleave', () => {
+      shell.classList.remove('is-hover');
+      card.style.transform = '';
+      card.style.animation = '';
+      updateDepth();
+    });
+  });
+
+  /* 左键拖拽 */
+  let isDown = false, startX = 0, scrollLeft = 0, moved = false;
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    isDown = true; moved = false;
+    wrap.classList.add('dragging');
+    startX = e.clientX;
+    scrollLeft = wrap.scrollLeft;
+    wrap.setPointerCapture(e.pointerId);
+  });
+
+  wrap.addEventListener('pointermove', (e) => {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 3) moved = true;
+    wrap.scrollLeft = scrollLeft - dx * 1.2;
+  });
+
+  function endDrag(e) {
+    if (!isDown) return;
+    isDown = false;
+    wrap.classList.remove('dragging');
+    try { wrap.releasePointerCapture(e.pointerId); } catch(_) {}
+  }
+  wrap.addEventListener('pointerup', endDrag);
+  wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('lostpointercapture', () => {
+    isDown = false;
+    wrap.classList.remove('dragging');
+  });
+  wrap.addEventListener('dragstart', (e) => e.preventDefault());
+  wrap.addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* 初始化到中间那组的第一张 */
+  requestAnimationFrame(() => {
+    wrap.scrollLeft = groupWidth();
+    updateDepth();
+  });
+
+  /* ================= 3. 作品列表 ================= */
+  const grid = document.getElementById("workGrid");
+  const countDisplay = document.getElementById("countDisplay");
+  const countText = document.getElementById("countText");
+  const emptyState = document.getElementById("emptyState");
+  const zoneTitle = document.getElementById("zoneTitle");
+  const heroCount = document.getElementById("heroCount");
+
+  function renderGrid(list) {
+    grid.innerHTML = list.map(p => `
+      <a class="work-item" id="${p.id}" data-id="${p.id}" data-type="${p.type}" data-cat="${p.cat}" data-major="${p.major}" href="javascript:void(0)">
+        <div class="work-thumb">
+          <img src="${p.img}" alt="${p.title}">
+        </div>
+        <div class="work-info">
+          <div class="work-title">${p.title}</div>
+          <div class="work-meta">${p.year}</div>
+        </div>
+      </a>
+    `).join("");
+
+    heroCount.textContent = projects.length;
+    countDisplay.textContent = `0 / ${projects.length}`;
+    countText.textContent = `找到 0 个审核项目与 ${projects.length} 个演示项目`;
+
+    grid.style.display = list.length ? "" : "none";
+    emptyState.classList.toggle("show", list.length === 0);
+
+    grid.querySelectorAll(".work-item").forEach(el => {
+      el.addEventListener("click", () => openDetail(el.dataset.id));
+    });
+  }
+
+  let state = { major: "all", filter: "all" };
+
+  function applyFilter() {
+    const list = projects.filter(p => {
+      if (state.major !== "all" && p.major !== state.major) return false;
+      if (state.filter !== "all" && p.cat !== state.filter) return false;
+      return true;
+    });
+    renderGrid(list);
+    zoneTitle.textContent = state.major === "all" ? "全部专业" : state.major;
+  }
+
+  const indexBtns = document.querySelectorAll("#majorIndexList button");
+  indexBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      indexBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.major = btn.dataset.major;
+      applyFilter();
+    });
+  });
+
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.filter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  applyFilter();
+
+  /* ================= 4. 详情页逻辑 ================= */
+  const overlay = document.getElementById("detailOverlay");
+  const backBtn = document.getElementById("backBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const detailImg = document.getElementById("detailImg");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailYear = document.getElementById("detailYear");
+  const detailIntro = document.getElementById("detailIntro");
+  const detailMajor = document.getElementById("detailMajor");
+  const detailCourse = document.getElementById("detailCourse");
+  const detailTeam = document.getElementById("detailTeam");
+  const detailTeacher = document.getElementById("detailTeacher");
+  const detailTags = document.getElementById("detailTags");
+
+  let currentProject = null;
+
+  function openDetail(id) {
+    const p = projects.find(item => item.id === id);
+    if (!p) return;
+    currentProject = p;
+
+    detailImg.src = p.img;
+    detailImg.alt = p.title;
+    detailTitle.textContent = p.title;
+    detailYear.textContent = p.year;
+
+    detailIntro.innerHTML = p.intro
+      .split("\n\n")
+      .map(t => `<p>${t}</p>`)
+      .join("");
+
+    detailMajor.textContent = p.major;
+    detailCourse.textContent = p.course;
+    detailTeam.textContent = p.team;
+    detailTeacher.textContent = p.teacher;
+
+    detailTags.innerHTML = p.tags.map(t => `<span class="detail-tag">${t}</span>`).join("");
+
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    overlay.scrollTop = 0;
+  }
+
+  function closeDetail() {
+    overlay.classList.remove("show");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  backBtn.addEventListener("click", closeDetail);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("show")) closeDetail();
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (!currentProject) return;
+    const idx = projects.findIndex(p => p.id === currentProject.id);
+    const next = projects[(idx + 1) % projects.length];
+    openDetail(next.id);
+  });
+</script>
+
+</body>
+</html>
