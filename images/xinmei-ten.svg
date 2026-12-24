@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10131e"/>
+      <stop offset="0.62" stop-color="#17243c"/>
+      <stop offset="1" stop-color="#292450"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="16%" r="60%">
+      <stop offset="0" stop-color="#ff6b57" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#ff6b57" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#ff6b57" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#fff7e4" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="700" fill="url(#bg)"/>
+  <rect width="900" height="700" fill="url(#dots)"/>
+  <rect width="900" height="700" fill="url(#glow)"/>
+  <circle cx="794" cy="128" r="170" fill="none" stroke="#c8f36b" stroke-width="2" opacity=".36"/>
+  <circle cx="794" cy="128" r="125" fill="none" stroke="#ff6b57" stroke-width="8" opacity=".48"/>
+  <path d="M794 43A85 85 0 0 1 879 128" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+
+  <path d="M70 78h46" stroke="#c8f36b" stroke-width="5"/>
+  <text x="230" y="86" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#c8f36b">MEDIA CULTURE · TEN OBJECTS</text>
+  <text x="66" y="222" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="102" font-weight="800" letter-spacing="3" fill="#fff7e4">新媒文创十款</text>
+  <text x="73" y="277" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="27" letter-spacing="6" fill="#ffd166">一组 IP · 十款产品 · 一个故事</text>
+  <path d="M72 318H422" stroke="#ff6b57" stroke-width="5"/>
+  <text x="73" y="353" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="19" letter-spacing="2" fill="#b9c8dd">从地方文化符号到可组合选购的系列产品</text>
+
+  <g font-family="Arial, sans-serif" font-weight="800">
+    <g transform="translate(70 390)">
+      <rect width="138" height="106" rx="16" fill="#ff6b57"/><circle cx="41" cy="38" r="18" fill="#171927" opacity=".88"/><text x="99" y="84" font-size="26" fill="#171927">01</text>
+    </g>
+    <g transform="translate(223 390)">
+      <rect width="138" height="106" rx="16" fill="#ffd166"/><path d="M28 36h38v34H28zM36 28h38v34H36z" fill="none" stroke="#171927" stroke-width="5" stroke-linejoin="round"/><text x="99" y="84" font-size="26" fill="#171927">02</text>
+    </g>
+    <g transform="translate(376 390)">
+      <rect width="138" height="106" rx="16" fill="#c8f36b"/><path d="M28 60c12-36 32-36 42 0M42 24v52" fill="none" stroke="#171927" stroke-width="5" stroke-linecap="round"/><text x="99" y="84" font-size="26" fill="#171927">03</text>
+    </g>
+    <g transform="translate(529 390)">
+      <rect width="138" height="106" rx="16" fill="#68d7c2"/><path d="M28 58l17-24 17 24-17 17z" fill="#171927"/><text x="99" y="84" font-size="26" fill="#171927">04</text>
+    </g>
+    <g transform="translate(682 390)">
+      <rect width="138" height="106" rx="16" fill="#a99bff"/><circle cx="45" cy="42" r="19" fill="none" stroke="#171927" stroke-width="5"/><path d="M45 23v38M26 42h38" stroke="#171927" stroke-width="4"/><text x="99" y="84" font-size="26" fill="#171927">05</text>
+    </g>
+    <g transform="translate(70 513)">
+      <rect width="138" height="106" rx="16" fill="#fff3dd"/><path d="M26 38h46v30H26zM34 47h30M34 55h20" fill="none" stroke="#171927" stroke-width="4"/><text x="99" y="84" font-size="26" fill="#171927">06</text>
+    </g>
+    <g transform="translate(223 513)">
+      <rect width="138" height="106" rx="16" fill="#ff8fb3"/><path d="M28 42c20-21 40-21 40 2 0 19-16 29-20 32-4-3-20-13-20-32 0-23 20-23 40-2" fill="none" stroke="#171927" stroke-width="4" stroke-linejoin="round"/><text x="99" y="84" font-size="26" fill="#171927">07</text>
+    </g>
+    <g transform="translate(376 513)">
+      <rect width="138" height="106" rx="16" fill="#6eb6ff"/><path d="M25 60l16-27 16 27M35 42h12M57 60l16-27 16 27" fill="none" stroke="#171927" stroke-width="4" stroke-linecap="round"/><text x="99" y="84" font-size="26" fill="#171927">08</text>
+    </g>
+    <g transform="translate(529 513)">
+      <rect width="138" height="106" rx="16" fill="#ffa653"/><path d="M31 36h38v32H31zM40 45h20M40 54h14" fill="none" stroke="#171927" stroke-width="4"/><text x="99" y="84" font-size="26" fill="#171927">09</text>
+    </g>
+    <g transform="translate(682 513)">
+      <rect width="138" height="106" rx="16" fill="#7be0a8"/><path d="M27 60l12-34 12 34zM54 60l9-24 12 24z" fill="none" stroke="#171927" stroke-width="4" stroke-linejoin="round"/><text x="99" y="84" font-size="26" fill="#171927">10</text>
+    </g>
+  </g>
+  <text x="72" y="665" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="4" fill="#b9c8dd">MYCC · CREATIVE DESIGN / R&amp;D 2026</text>
+  <circle cx="798" cy="660" r="7" fill="#ff6b57"/><circle cx="822" cy="660" r="5" fill="#ffd166"/><circle cx="843" cy="660" r="4" fill="#c8f36b"/>
+</svg>

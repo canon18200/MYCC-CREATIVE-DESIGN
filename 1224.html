@@ -604,6 +604,214 @@
   @media (max-width: 520px){
     .work-grid{ grid-template-columns:1fr; }
   }
+
+  /* ================= 平台扩展：成果、课程、研讨与工作台 ================= */
+  [hidden]{ display:none !important; }
+
+  .card-badge{
+    position:absolute; top:12px; left:12px; z-index:2;
+    display:inline-flex; align-items:center; padding:6px 10px;
+    border-radius:999px; background:rgba(20,20,20,.86); color:#fff;
+    font-size:10.5px; font-weight:700; letter-spacing:.08em; line-height:1.2;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .card-badge.orderable{
+    background:rgba(255,255,255,.94); color:#141414;
+    border:1px solid rgba(20,20,20,.12);
+  }
+  .card-badge.course{ background:rgba(20,20,20,.8); }
+
+  .ghost-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    border:1px solid var(--line); background:#fff; color:#444;
+    border-radius:999px; padding:8px 14px; cursor:pointer;
+    font-family:inherit; font-size:12px; line-height:1.4; letter-spacing:.03em;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .ghost-btn:hover{ border-color:#111; color:#111; }
+  .ghost-btn.danger{ border-color:#e4c6b8; color:#8c401f; background:#fff8f4; }
+  .ghost-btn.danger:hover{ border-color:#a4512e; color:#7d3518; }
+
+  .detail-order{
+    margin-top:34px; padding:22px 24px; background:#141414; color:#fff;
+    display:flex; align-items:center; justify-content:space-between; gap:22px; flex-wrap:wrap;
+  }
+  .detail-order-label{
+    font-size:10px; letter-spacing:.16em; font-weight:700; color:#a8a8b2; margin-bottom:8px;
+  }
+  .detail-order-text{ font-size:12.5px; line-height:1.75; color:#d8d8dd; max-width:710px; }
+  .detail-order-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid #fff; border-radius:999px; padding:11px 20px;
+    background:#fff; color:#111; text-decoration:none; white-space:nowrap;
+    font-size:12px; font-weight:700; letter-spacing:.04em;
+    transition:background .2s, border-color .2s;
+  }
+  .detail-order-btn:hover{ background:var(--gold); border-color:var(--gold); }
+
+  /* ---------- 教学研讨 ---------- */
+  .discussion-toolbar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap; margin-bottom:16px;
+  }
+  .discussion-summary{ font-size:12px; color:var(--muted); line-height:1.7; }
+  .discussion-summary strong{ color:#141414; font-weight:700; }
+  .discussion-admin{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .admin-state{
+    font-size:10.5px; letter-spacing:.08em; color:var(--soft);
+    padding:5px 9px; border:1px solid var(--line); border-radius:999px; background:#fff;
+  }
+  .admin-state.on{ color:#fff; background:#141414; border-color:#141414; }
+  .admin-notice{
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding:12px 14px; margin-bottom:16px; border:1px solid #e5d5b1;
+    background:#fffaf0; color:#6f521d; font-size:12px; line-height:1.75;
+  }
+
+  .discussion-form,
+  .workbench-form{
+    border:1px solid var(--line); background:#fff; padding:22px 22px 20px;
+  }
+  .discussion-form{ margin-bottom:28px; }
+  .form-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin-bottom:17px;
+  }
+  .form-head strong{ font-size:15px; color:#151515; font-weight:700; letter-spacing:-.01em; }
+  .form-head span{ font-size:11.5px; color:var(--soft); line-height:1.65; }
+
+  .form-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 16px; }
+  .form-grid.three{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .field{
+    display:flex; flex-direction:column; gap:7px; min-width:0;
+    font-size:11px; font-weight:700; letter-spacing:.08em; color:#666;
+  }
+  .field.full{ grid-column:1 / -1; }
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%; border:1px solid var(--line); border-radius:0; background:#fff;
+    color:#1a1a1a; padding:10px 12px; font-family:inherit;
+    font-size:13px; font-weight:400; line-height:1.6; letter-spacing:0; outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .field textarea{ resize:vertical; min-height:108px; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{ border-color:#141414; box-shadow:0 0 0 2px rgba(20,20,20,.05); }
+  .field input::placeholder,
+  .field textarea::placeholder{ color:#b3b3b3; }
+  .field input[type="file"]{
+    padding:7px 9px; font-size:11.5px; color:#666;
+    background:var(--paper); border-style:dashed; cursor:pointer;
+  }
+  .field-hint{ font-size:10.5px; font-weight:400; letter-spacing:.01em; color:var(--soft); line-height:1.6; }
+  .form-actions{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap; margin-top:16px;
+  }
+  .primary-btn{
+    border:1px solid #141414; border-radius:999px; padding:10px 19px;
+    background:#141414; color:#fff; cursor:pointer;
+    font-family:inherit; font-size:12px; font-weight:600; letter-spacing:.04em;
+    transition:background .2s, border-color .2s, opacity .2s;
+  }
+  .primary-btn:hover{ background:#2c2c2c; border-color:#2c2c2c; }
+  .primary-btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .file-preview{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:10px; }
+  .file-preview img{
+    width:96px; height:66px; object-fit:cover; display:block;
+    border:1px solid var(--line); background:#e9e7e2;
+  }
+  .file-preview span{ font-size:11px; font-weight:400; letter-spacing:.01em; color:var(--soft); }
+
+  .moderation-feedback{
+    margin-top:14px; padding:11px 14px; border-left:3px solid #c7c3bb;
+    background:#f7f6f3; color:#676767; font-size:12px; line-height:1.75;
+  }
+  .moderation-feedback.warn{ border-left-color:#d09a3c; background:#fff8ec; color:#765114; }
+  .moderation-feedback.danger{ border-left-color:#b45b2a; background:#fff3ec; color:#803d24; }
+  .moderation-feedback.ok{ border-left-color:#7b9c7b; background:#f4f8f2; color:#405c42; }
+
+  .discussion-list{ display:flex; flex-direction:column; gap:16px; }
+  .post-card{ border:1px solid var(--line); background:#fff; padding:20px 22px; }
+  .post-card.is-hidden{ border-style:dashed; background:#faf7f4; }
+  .post-card.is-hidden .post-title,
+  .post-card.is-hidden .post-body,
+  .post-card.is-hidden .post-image{ opacity:.5; }
+  .post-top{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin-bottom:10px;
+  }
+  .post-author{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.5px; color:#555; }
+  .post-author strong{ font-weight:700; color:#222; }
+  .role-badge{
+    display:inline-flex; align-items:center; border-radius:999px; padding:3px 8px;
+    background:#141414; color:#fff; font-size:10px; line-height:1.4; letter-spacing:.04em;
+  }
+  .role-badge.student{ background:#fff; color:#333; border:1px solid var(--line); }
+  .post-topic{ color:var(--soft); font-size:11px; }
+  .post-time{ font-size:11px; color:var(--soft); letter-spacing:.02em; }
+  .post-title{ margin:0 0 7px; font-size:15px; line-height:1.55; font-weight:700; letter-spacing:-.01em; color:#181818; }
+  .post-body{ font-size:13px; line-height:1.9; color:#474747; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .post-image{
+    display:block; width:100%; max-width:540px; aspect-ratio:16 / 9; object-fit:cover;
+    margin-top:14px; border:1px solid var(--line); background:#e9e7e2;
+  }
+  .post-footer{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin-top:15px; padding-top:12px;
+    border-top:1px solid var(--line); font-size:11px; color:var(--soft);
+  }
+  .post-statuses{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .status-chip{
+    display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px;
+    font-size:10px; line-height:1.5; letter-spacing:.03em;
+    border:1px solid #e4e1da; background:#f8f7f4; color:#7d7d7d;
+  }
+  .status-chip.pending{ color:#8a5b12; background:#fff7e8; border-color:#efd9ad; }
+  .status-chip.blocked{ color:#8f3f1f; background:#fff3ed; border-color:#e7cbbd; }
+  .status-chip.admin{ color:#fff; background:#141414; border-color:#141414; }
+  .admin-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .discussion-empty{ padding:42px 20px; border:1px dashed var(--line); background:#fff; text-align:center; color:var(--soft); font-size:12.5px; line-height:1.8; }
+
+  /* ---------- 项目制工作台 ---------- */
+  .wb-fields{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 16px; }
+  .wb-full{ grid-column:1 / -1; }
+  .wb-actions{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:17px; }
+  .recent-entries{ margin-top:28px; padding-top:22px; border-top:1px solid var(--line); }
+  .recent-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .recent-head h4{ font-size:14px; font-weight:700; color:#151515; letter-spacing:-.01em; }
+  .recent-head span{ font-size:11px; color:var(--soft); }
+  .entry-row{
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding:12px 0; border-bottom:1px solid var(--line); font-size:12px;
+  }
+  .entry-main{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0; }
+  .entry-kind{
+    display:inline-flex; align-items:center; border-radius:999px; padding:3px 8px;
+    background:#f5f3ef; color:#666; font-size:10px; letter-spacing:.03em;
+  }
+  .entry-title{ font-weight:700; color:#222; }
+  .entry-side{ display:flex; align-items:center; gap:10px; color:var(--soft); font-size:10.5px; flex-wrap:wrap; }
+  .recent-empty{ font-size:12px; color:var(--soft); line-height:1.8; padding:8px 0; }
+
+  @media (max-width: 820px){
+    .form-grid,
+    .form-grid.three,
+    .wb-fields{ grid-template-columns:1fr; }
+    .field.full,
+    .wb-full{ grid-column:auto; }
+    .discussion-form,
+    .workbench-form{ padding:18px 16px; }
+    .post-card{ padding:17px 16px; }
+    .detail-order{ padding:19px 18px; }
+    .form-actions,
+    .wb-actions{ align-items:flex-start; flex-direction:column; }
+    .form-actions .primary-btn,
+    .wb-actions .primary-btn{ width:100%; }
+  }
+
 </style>
 </head>
 <body>
@@ -632,7 +840,7 @@
         <div class="stat-top">
           <span class="arrow">↗</span>
           <div class="stat-number-row">
-            <span class="percent" id="heroCount">7</span>
+            <span class="percent" id="heroCount">8</span>
             <span class="stat-projects">PROJECTS</span>
           </div>
         </div>
@@ -664,32 +872,32 @@
 
     <header class="archive-head">
       <div class="archive-kicker">
-        <span><span class="dot"></span>Project Archive / 项目成果库</span>
-        <span>演示项目明确标注 · 提交项目审核后公开 · 讨论与回应审核后显示</span>
+        <span><span class="dot"></span>MYCC PORTAL / 成果 · 课程 · 研讨 · 工作台</span>
+        <span>功能演示数据 · 真实项目、课程与订购信息以学院审核发布为准</span>
       </div>
 
       <div class="archive-hero">
         <div>
           <h2>从一张作品，<br>进入一次完整交付。</h2>
           <p>
-            审核公开成果与结构演示项目分区展示。沿证据尺查看任务、初稿、评审、修改、交付与确认，
-            不把演示内容当作真实学院成果。
+            汇集可对接订购的项目成果、课程展览与毕业展览、专业课程案例，
+            以及开放的教学研讨与教师工作台，让成果被看见，也让交流回到课堂。
           </p>
         </div>
         <div class="archive-count">
-          <strong id="countDisplay">0 / 7</strong>
-          <span id="countText">找到 0 个审核项目与 7 个演示项目</span>
+          <strong id="countDisplay">08 / 08</strong>
+          <span id="countText">当前展示 8 项 · 项目成果共 8 项</span>
         </div>
       </div>
 
       <div class="filter-wrap">
-        <div class="filter-bar" id="filterBar">
-          <span class="label">筛选</span>
-          <button class="filter-btn active" data-filter="all">全部作品</button>
-          <button class="filter-btn" data-filter="enterprise">企业真实项目</button>
-          <button class="filter-btn" data-filter="course">课程项目</button>
-          <button class="filter-btn" data-filter="service">社会服务项目</button>
-          <button class="filter-btn" data-filter="cross">跨专业项目</button>
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="一级目录">
+          <span class="label">一级目录</span>
+          <button class="filter-btn active" data-tab="outcomes" role="tab" aria-selected="true">项目成果</button>
+          <button class="filter-btn" data-tab="exhibitions" role="tab" aria-selected="false">专题展览</button>
+          <button class="filter-btn" data-tab="courses" role="tab" aria-selected="false">专业课程</button>
+          <button class="filter-btn" data-tab="discussions" role="tab" aria-selected="false">教学研讨</button>
+          <button class="filter-btn" data-tab="workbench" role="tab" aria-selected="false">项目工作台</button>
         </div>
       </div>
     </header>
@@ -709,22 +917,227 @@
             <li><button data-major="数字媒体技术"><span class="idx-num">07</span>数字媒体技术</button></li>
           </ul>
 
-          <div class="index-note">
-            结构演示项目用于理解平台展示方式，不作为学院真实成果。
+          <ul class="index-list" id="topicIndexList" hidden>
+            <li><button class="active" data-topic="all"><span class="idx-num">00</span>全部主题</button></li>
+            <li><button data-topic="课程设计"><span class="idx-num">01</span>课程设计</button></li>
+            <li><button data-topic="课堂管理"><span class="idx-num">02</span>课堂管理</button></li>
+            <li><button data-topic="评价改革"><span class="idx-num">03</span>评价改革</button></li>
+            <li><button data-topic="校企协同"><span class="idx-num">04</span>校企协同</button></li>
+            <li><button data-topic="学生反馈"><span class="idx-num">05</span>学生反馈</button></li>
+          </ul>
+
+          <ul class="index-list" id="workbenchIndexList" hidden>
+            <li><button class="active" data-workbench="project"><span class="idx-num">01</span>项目信息</button></li>
+            <li><button data-workbench="course"><span class="idx-num">02</span>课程信息</button></li>
+          </ul>
+
+          <div class="index-note" id="indexNote">
+            当前为功能演示用的示例资料，不代表真实可成交项目；教师可在工作台录入经审核的真实成果与订购信息。
           </div>
         </aside>
 
         <section>
           <div class="zone-head">
-            <h3 id="zoneTitle">产品设计</h3>
-            <span class="zone-desc">用于理解平台展示方式，不作为学院真实成果</span>
+            <h3 id="zoneTitle">项目成果</h3>
+            <span class="zone-desc" id="zoneDesc">可对接订购的横向项目与研发成果</span>
           </div>
 
           <div class="work-grid" id="workGrid"></div>
 
           <div class="empty-state" id="emptyState">
-            目前没有符合条件的项目。<br>
-            请切换分类或专业查看。
+            目前没有符合条件的内容。<br>
+            请切换一级目录或专业查看。
+          </div>
+
+          <!-- ================= 教学研讨 ================= -->
+          <div class="discussion-panel" id="discussionPanel" hidden>
+            <div class="discussion-toolbar">
+              <div class="discussion-summary" id="discussionSummary"><strong id="discussionCount">0</strong> 条公开留言 · 教师与学生共同参与</div>
+              <div class="discussion-admin">
+                <span class="admin-state" id="adminState">访客模式</span>
+                <button type="button" class="ghost-btn" id="adminLoginBtn">管理员入口</button>
+                <button type="button" class="ghost-btn" id="adminLogoutBtn" hidden>退出管理</button>
+              </div>
+            </div>
+
+            <div class="admin-notice" id="adminNotice" hidden>
+              <span>管理员模式已开启：可复核待处理留言，屏蔽不当内容或恢复已屏蔽内容。</span>
+              <span>演示口令保护 · 记录保存在当前浏览器</span>
+            </div>
+
+            <form class="discussion-form" id="discussionForm" novalidate>
+              <div class="form-head">
+                <strong>发布留言</strong>
+                <span>围绕主题，配图配文，理性表达。</span>
+              </div>
+              <div class="form-grid three">
+                <label class="field" for="postRole">身份
+                  <select id="postRole">
+                    <option value="教师">教师</option>
+                    <option value="学生">学生</option>
+                  </select>
+                </label>
+                <label class="field" for="postAuthor">昵称
+                  <input id="postAuthor" type="text" maxlength="24" placeholder="如何称呼你" autocomplete="off" required>
+                </label>
+                <label class="field" for="postTopic">讨论主题
+                  <select id="postTopic">
+                    <option value="课程设计">课程设计</option>
+                    <option value="课堂管理">课堂管理</option>
+                    <option value="评价改革">评价改革</option>
+                    <option value="校企协同">校企协同</option>
+                    <option value="学生反馈">学生反馈</option>
+                  </select>
+                </label>
+                <label class="field full" for="postTitle">标题
+                  <input id="postTitle" type="text" maxlength="80" placeholder="用一句话说清你想讨论的问题" required>
+                </label>
+                <label class="field full" for="postBody">正文
+                  <textarea id="postBody" maxlength="1200" rows="4" placeholder="写下你的观察、问题或建议……" required></textarea>
+                </label>
+                <div class="field full">
+                  <label for="postImage">配图（可选）</label>
+                  <input id="postImage" type="file" accept="image/*">
+                  <div class="file-preview" id="postImagePreview" hidden>
+                    <img id="postImagePreviewImg" alt="待发布留言配图预览">
+                    <span id="postImageName"></span>
+                    <button type="button" class="ghost-btn" id="clearPostImage">移除图片</button>
+                  </div>
+                </div>
+              </div>
+              <div class="moderation-feedback" id="moderationFeedback" hidden aria-live="polite"></div>
+              <div class="form-actions">
+                <span class="field-hint">发布即表示同意平台对不当内容进行提醒、复核与屏蔽。</span>
+                <button type="submit" class="primary-btn" id="postSubmitBtn">发布留言 →</button>
+              </div>
+            </form>
+
+            <div class="discussion-list" id="discussionList"></div>
+          </div>
+
+          <!-- ================= 项目制工作台 ================= -->
+          <div class="workbench-panel" id="workbenchPanel" hidden>
+            <div class="workbench-form">
+              <div class="form-head">
+                <strong id="wbFormTitle">录入项目信息</strong>
+                <span id="wbFormSubtitle">提交后立即进入「项目成果」或「专题展览」栏目。</span>
+              </div>
+              <form id="workbenchForm" novalidate>
+                <div class="wb-fields" id="wbProjectFields">
+                  <label class="field" for="wbKind">发布栏目
+                    <select id="wbKind">
+                      <option value="outcome">项目成果</option>
+                      <option value="exhibition">专题展览</option>
+                    </select>
+                  </label>
+                  <label class="field" for="wbProjectType">项目 / 展览类型
+                    <select id="wbProjectType"></select>
+                  </label>
+                  <label class="field wb-full" for="wbTitle">项目 / 展览名称
+                    <input id="wbTitle" type="text" maxlength="100" placeholder="如：新媒文创十款｜新媒体文创产品研发" required>
+                  </label>
+                  <label class="field" for="wbMajor">所属专业
+                    <select id="wbMajor">
+                      <option value="产品设计">产品设计</option>
+                      <option value="新媒体艺术">新媒体艺术</option>
+                      <option value="艺术设计学">艺术设计学</option>
+                      <option value="风景园林">风景园林</option>
+                      <option value="城乡规划">城乡规划</option>
+                      <option value="智能工程与创意设计">智能工程与创意设计</option>
+                      <option value="数字媒体技术">数字媒体技术</option>
+                    </select>
+                  </label>
+                  <label class="field" for="wbTime">年度 / 届次 / 学期
+                    <input id="wbTime" type="text" maxlength="30" placeholder="如：2026 秋季" required>
+                  </label>
+                  <label class="field" for="wbLead">负责人 / 指导教师
+                    <input id="wbLead" type="text" maxlength="50" placeholder="姓名或团队名称" required>
+                  </label>
+                  <label class="field" for="wbTeam">项目团队 / 策展团队
+                    <input id="wbTeam" type="text" maxlength="80" placeholder="团队或合作单位" required>
+                  </label>
+                  <label class="field" for="wbStatus"><span id="wbStatusLabelText">对接状态</span>
+                    <select id="wbStatus"></select>
+                  </label>
+                  <label class="field" for="wbTags">标签
+                    <input id="wbTags" type="text" maxlength="100" placeholder="用逗号分隔，如：地方文化，系列产品">
+                  </label>
+                  <label class="field wb-full" for="wbIntro">项目 / 展览简介
+                    <textarea id="wbIntro" maxlength="2000" placeholder="写清项目亮点、交付内容、适用场景或展览简介；可分段输入。" required></textarea>
+                  </label>
+                  <div class="field wb-full">
+                    <label for="wbCover">封面图片（可选，建议比例 4:3）</label>
+                    <input id="wbCover" type="file" accept="image/*">
+                    <div class="file-preview" id="wbCoverPreview" hidden>
+                      <img id="wbCoverPreviewImg" alt="项目或展览封面预览">
+                      <span id="wbCoverName"></span>
+                      <button type="button" class="ghost-btn" id="clearWbCover">移除图片</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wb-fields" id="wbCourseFields" hidden>
+                  <label class="field wb-full" for="wbCourseName">课程名称
+                    <input id="wbCourseName" type="text" maxlength="80" placeholder="如：产品系统设计" required>
+                  </label>
+                  <label class="field" for="wbCourseMajor">所属专业
+                    <select id="wbCourseMajor">
+                      <option value="产品设计">产品设计</option>
+                      <option value="新媒体艺术">新媒体艺术</option>
+                      <option value="艺术设计学">艺术设计学</option>
+                      <option value="风景园林">风景园林</option>
+                      <option value="城乡规划">城乡规划</option>
+                      <option value="智能工程与创意设计">智能工程与创意设计</option>
+                      <option value="数字媒体技术">数字媒体技术</option>
+                    </select>
+                  </label>
+                  <label class="field" for="wbCourseCode">课程代码
+                    <input id="wbCourseCode" type="text" maxlength="30" placeholder="如：MYCC-PD-2101" required>
+                  </label>
+                  <label class="field" for="wbCourseCredits">学分
+                    <input id="wbCourseCredits" type="number" min="0.5" max="20" step="0.5" placeholder="如：3" required>
+                  </label>
+                  <label class="field" for="wbCourseHours">学时
+                    <input id="wbCourseHours" type="number" min="1" max="400" step="1" placeholder="如：48" required>
+                  </label>
+                  <label class="field" for="wbCourseType">课程类型
+                    <select id="wbCourseType">
+                      <option value="项目制">项目制</option>
+                      <option value="案例式">案例式</option>
+                    </select>
+                  </label>
+                  <label class="field" for="wbCourseTags">标签
+                    <input id="wbCourseTags" type="text" maxlength="100" placeholder="用逗号分隔，如：项目制，系统设计">
+                  </label>
+                  <label class="field wb-full" for="wbCourseIntro">课程简介与案例亮点
+                    <textarea id="wbCourseIntro" maxlength="1800" placeholder="用精华文字介绍课程内容、典型案例与学习收获；可分段输入。" required></textarea>
+                  </label>
+                  <div class="field wb-full">
+                    <label for="wbCourseCover">案例截图 / 图片（可选）</label>
+                    <input id="wbCourseCover" type="file" accept="image/*">
+                    <div class="file-preview" id="wbCourseCoverPreview" hidden>
+                      <img id="wbCourseCoverPreviewImg" alt="课程案例图片预览">
+                      <span id="wbCourseCoverName"></span>
+                      <button type="button" class="ghost-btn" id="clearWbCourseCover">移除图片</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="moderation-feedback" id="wbFeedback" hidden aria-live="polite"></div>
+                <div class="wb-actions">
+                  <span class="field-hint">演示版录入保存在当前浏览器；正式上线可接入统一数据库。</span>
+                  <button type="submit" class="primary-btn" id="wbSubmitBtn">发布到项目成果 →</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="recent-entries">
+              <div class="recent-head">
+                <h4>最近录入</h4>
+                <span>仅显示在当前浏览器中新增的内容</span>
+              </div>
+              <div id="recentEntries"></div>
+            </div>
           </div>
         </section>
 
@@ -763,11 +1176,11 @@
         <div class="footer-col">
           <h4>平台导航</h4>
           <ul>
-            <li><a href="#work">项目成果库</a></li>
-            <li><a href="#work">结构演示项目</a></li>
-            <li><a href="#work">专题展览</a></li>
-            <li><a href="#work">教学研讨</a></li>
-            <li><a href="#work">项目工作台</a></li>
+            <li><a href="#work" data-tab-link="outcomes">项目成果</a></li>
+            <li><a href="#work" data-tab-link="exhibitions">专题展览</a></li>
+            <li><a href="#work" data-tab-link="courses">专业课程</a></li>
+            <li><a href="#work" data-tab-link="discussions">教学研讨</a></li>
+            <li><a href="#work" data-tab-link="workbench">项目工作台</a></li>
           </ul>
         </div>
 
@@ -787,8 +1200,8 @@
       <div class="footer-bottom">
         <span>© 2024 绵阳城市学院 创意设计学院 · 项目制教学成果平台</span>
         <div class="links">
-          <a href="#work">项目成果</a>
-          <a href="#work">专题展览</a>
+          <a href="#work" data-tab-link="outcomes">项目成果</a>
+          <a href="#work" data-tab-link="exhibitions">专题展览</a>
           <a href="#work">关于平台</a>
         </div>
       </div>
@@ -801,7 +1214,7 @@
 
       <div class="detail-topbar">
         <button class="back-btn" id="backBtn">← 返回作品列表</button>
-        <div class="detail-kicker">PROJECT DETAIL / 作品详情</div>
+        <div class="detail-kicker" id="detailKicker">PROJECT OUTCOME / 项目成果</div>
       </div>
 
       <div class="detail-cover">
@@ -815,39 +1228,47 @@
 
       <div class="detail-grid">
         <div>
-          <div class="detail-section-label">项目介绍</div>
+          <div class="detail-section-label" id="detailIntroLabel">项目介绍</div>
           <div class="detail-intro" id="detailIntro"></div>
         </div>
 
         <div>
-          <div class="detail-section-label">项目信息</div>
+          <div class="detail-section-label" id="detailMetaLabel">项目信息</div>
           <div class="detail-meta-list">
             <div class="detail-meta-item">
-              <div class="detail-meta-key">所属专业</div>
+              <div class="detail-meta-key" id="detailKey1">所属专业</div>
               <div class="detail-meta-val" id="detailMajor">—</div>
             </div>
             <div class="detail-meta-item">
-              <div class="detail-meta-key">对应课程</div>
+              <div class="detail-meta-key" id="detailKey2">项目类型</div>
               <div class="detail-meta-val" id="detailCourse">—</div>
             </div>
             <div class="detail-meta-item">
-              <div class="detail-meta-key">项目团队</div>
+              <div class="detail-meta-key" id="detailKey3">项目团队</div>
               <div class="detail-meta-val" id="detailTeam">—</div>
             </div>
             <div class="detail-meta-item">
-              <div class="detail-meta-key">指导教师</div>
+              <div class="detail-meta-key" id="detailKey4">负责人 / 指导教师</div>
               <div class="detail-meta-val" id="detailTeacher">—</div>
             </div>
             <div class="detail-meta-item">
-              <div class="detail-meta-key">项目标签</div>
+              <div class="detail-meta-key" id="detailKey5">项目标签</div>
               <div class="detail-tags" id="detailTags"></div>
             </div>
           </div>
         </div>
       </div>
 
+      <div class="detail-order" id="detailOrder" hidden>
+        <div>
+          <div class="detail-order-label">ORDER &amp; CO-CREATION / 成果订购与合作</div>
+          <div class="detail-order-text" id="detailOrderText"></div>
+        </div>
+        <a class="detail-order-btn" id="detailOrderLink" href="mailto:creative@mycc.edu.cn">咨询订购 →</a>
+      </div>
+
       <div class="detail-next">
-        <span class="next-label">NEXT PROJECT</span>
+        <span class="next-label" id="nextLabel">NEXT PROJECT</span>
         <button id="nextBtn">下一件作品 →</button>
       </div>
 
@@ -866,106 +1287,582 @@
     { img: "images/digital-landscape.webp", caption: "感知之物｜智能交互产品原型" }
   ];
 
-  const projects = [
+  /* ================= 1. 栏目内容数据（示例资料，可在工作台替换） ================= */
+  const majors = ["产品设计","新媒体艺术","艺术设计学","风景园林","城乡规划","智能工程与创意设计","数字媒体技术"];
+
+  const seedOutcomes = [
     {
-      id: "brand-tea",
-      title: "山野有茶｜地方茶饮品牌视觉设计",
+      id: "xinmei-ten",
+      title: "新媒文创十款",
       year: "2026 秋季",
-      cat: "enterprise",
-      major: "艺术设计学",
-      img: "images/brand-grid.webp",
-      type: "demo",
-      course: "品牌视觉设计（演示课程）",
-      team: "学生项目组 A（演示）",
-      teacher: "课程组（演示）",
-      tags: ["品牌视觉","地方文化","完整展线"],
-      intro: "从真实需求到视觉系统的六次留痕。从地方茶饮的消费场景出发，完成品牌识别、包装与基础传播物料的一次完整交付。\n\n核心挑战：把企业模糊的“年轻一点”转化为可讨论、可验证的设计任务。\n\n交付说明：演示交付包括品牌标志、包装系列、菜单与基础传播模板；正式展示时应附实际交付清单和可公开文件。\n\n确认说明（教师确认）：演示确认记录仅用于展示信息结构。正式确认应写明确认人、确认时间、确认版本和具体意见，不把“收到成果”写成“商业采用”。"
-    },
-    {
-      id: "package-system",
-      title: "一盒之间｜可持续包装系统设计",
-      year: "2026 秋季",
-      cat: "course",
-      major: "产品设计",
-      img: "images/brand-guidelines.webp",
-      type: "demo",
-      course: "产品系统设计（演示课程）",
-      team: "学生项目组 B（演示）",
-      teacher: "课程组（演示）",
-      tags: ["包装设计","可持续","系统思维"],
-      intro: "在结构、信息与使用体验之间寻找平衡。围绕包装信息层级、开启方式和材料使用展开方案推演，形成一套可持续包装概念。\n\n核心挑战：如何把环保理念转化为可讨论的结构与使用决策，而非停留在视觉口号。\n\n交付说明：演示交付为包装结构草案、信息规范和场景效果图，实际材料待课程项目接入。\n\n确认说明（待确认）：当前为待确认演示项目，不显示外部认可或实际应用结论。"
-    },
-    {
-      id: "community-stage",
-      title: "共同舞台｜社区公共空间更新",
-      year: "2026 春季",
-      cat: "service",
-      major: "风景园林",
-      img: "images/community-section.webp",
-      type: "demo",
-      course: "公共空间设计（演示课程）",
-      team: "跨年级项目组（演示）",
-      teacher: "联合指导组（演示）",
-      tags: ["社区营造","公共空间","调研"],
-      intro: "从空间图纸走向公共生活。以社区交往与公共活动为线索，呈现调研、概念、评审和空间方案的演进过程。\n\n核心挑战：如何把不同使用者的需求转化为可比较的空间方案。\n\n交付说明：演示交付包括社区调研摘要、空间节点设计和活动场景建议。\n\n确认说明（外部确认）：演示外部确认结构，正式使用时应公开确认主体及其职责，不公开不必要的个人信息。"
-    },
-    {
-      id: "digital-light",
-      title: "流动的风景｜数字光影交互叙事",
-      year: "2026 秋季",
-      cat: "cross",
+      projectType: "研发项目",
+      status: "可订购",
       major: "新媒体艺术",
-      img: "images/digital-landscape.webp",
-      type: "demo",
-      course: "交互媒体创作（演示课程）",
-      team: "艺术与技术人员组（演示）",
-      teacher: "跨专业课程组（演示）",
-      tags: ["数字艺术","交互体验","跨专业"],
-      intro: "让观众行为成为作品的一部分。通过投影、传感与生成视觉构建互动场景，记录艺术表达和技术测试的双向修改。\n\n核心挑战：如何让交互机制服务叙事，而不是成为与内容无关的技术效果。\n\n交付说明：演示交付包括交互脚本、测试记录、现场视频与运行说明。\n\n确认说明（教师确认）：演示采用教师确认状态；正式项目可增加技术运行与现场体验两类确认。"
+      cover: "images/xinmei-ten.svg",
+      badge: "可订购",
+      lead: "新媒文创项目组",
+      team: "新媒文创研发组",
+      tags: ["新媒文创","城市IP","系列产品"],
+      intro: [
+        "围绕绵阳地方文化符号与青年消费场景，研发十款可落地的新媒体文创产品，覆盖城市IP徽章、AR互动明信片、声音书签、方言贴纸、数字藏品卡、光影亚克力摆件、文创帆布袋、城市漫游地图、主题手机壳与限量礼盒，形成可组合选购的产品矩阵。",
+        "案例亮点｜以“一组IP、十款产品、一个故事”为线索，从视觉规范、内容脚本、打样参数到包装陈列形成完整交付包，既能进入校园文创零售，也能为地方品牌提供联名定制。",
+        "交付与合作｜可提供产品清单、设计源文件、包装方案、样品及小批量供货建议；支持系列采购、联名开发与按需定制。具体报价、起订量和交期以正式沟通为准。"
+      ],
+      order: "支持系列采购、联名定制与成果转化对接。项目编号 MYCC-XM-2026-01。"
     },
     {
-      id: "living-archive",
-      title: "共生档案｜数字展陈体验设计",
-      year: "2026 春季",
-      cat: "course",
-      major: "数字媒体技术",
-      img: "images/digital-gallery.webp",
-      type: "demo",
-      course: "数字展陈设计（演示课程）",
-      team: "学生项目组 C（演示）",
-      teacher: "课程组（演示）",
-      tags: ["数字展陈","信息体验","原型测试"],
-      intro: "把观看转变为探索。围绕数字内容的组织、导览与现场交互，展示从信息架构到可运行原型的过程。\n\n核心挑战：怎样让技术运行、内容理解与空间体验形成同一条证据链。\n\n交付说明：演示交付为信息架构、交互原型、测试记录和展陈运行说明。\n\n确认说明（待确认）：当前为待确认演示项目，保留待补材料提示。"
-    },
-    {
-      id: "third-place",
-      title: "附近的发生｜街区第三空间策划",
-      year: "2026 春季",
-      cat: "service",
-      major: "城乡规划",
-      img: "images/community-space.webp",
-      type: "demo",
-      course: "社区规划工作坊（演示课程）",
-      team: "社区观察小组（演示）",
-      teacher: "工作坊导师组（演示）",
-      tags: ["社区规划","田野调研","公共性"],
-      intro: "从空间供给到社区关系设计。从街区日常活动与空间使用观察出发，形成第三空间更新策略和分阶段实施建议。\n\n核心挑战：如何避免只从空间形态出发，而忽略真实使用者的行为与时间差异。\n\n交付说明：演示交付为行为地图、问题清单、空间策略与活动机制建议。\n\n确认说明（教师确认）：演示教师确认记录，正式项目应补充调研对象反馈或外部评审意见。"
-    },
-    {
-      id: "smart-object",
-      title: "感知之物｜智能交互产品原型",
+      id: "mianzhou-gift",
+      title: "绵州有礼｜地方伴手礼包装升级",
       year: "2026 秋季",
-      cat: "cross",
+      projectType: "横向项目",
+      status: "可订购",
+      major: "产品设计",
+      cover: "images/brand-guidelines.webp",
+      badge: "可订购",
+      lead: "产品系统设计项目组",
+      team: "绵州有礼包装研发小组",
+      tags: ["包装系统","地方伴手礼","品牌升级"],
+      intro: [
+        "面向地方农特产品与文旅伴手礼，完成从品牌命名、礼盒结构到系列包装视觉的系统升级，让产品从“土特产”转向有辨识度、可讲述的城市礼物。",
+        "案例亮点｜以“一盒之间”为方法线索，围绕信息层级、开启方式、材料用量与陈列效果进行方案推演，形成兼顾运输保护、礼赠体验与成本控制的模块化包装。",
+        "交付与合作｜可提供包装结构草案、平面展开图、信息规范与场景效果图，并按单品或礼盒系列对接打样与生产。具体合作范围与费用面议。"
+      ],
+      order: "支持单品包装升级、系列礼盒开发与打样对接。项目编号 MYCC-XM-2026-02。"
+    },
+    {
+      id: "qiangxiu-pattern",
+      title: "羌绣新语｜非遗纹样数字文创",
+      year: "2026 春季",
+      projectType: "横向项目",
+      status: "可订购",
+      major: "艺术设计学",
+      cover: "images/qiangxiu-pattern.svg",
+      badge: "可订购",
+      lead: "非遗数字转译工作坊",
+      team: "羌绣新语文创小组",
+      tags: ["非遗活化","纹样数据库","文创开发"],
+      intro: [
+        "围绕羌绣传统纹样与配色，建立可检索、可再创作的数字纹样素材库，并延展至丝巾、笔记本、徽章、手提袋等日常文创，让非遗以更轻盈的方式进入当代生活。",
+        "案例亮点｜每一组纹样都保留来源记录、色彩规范与矢量源文件，既可用于单件文创设计，也可作为品牌联名与地方文旅的纹样授权素材。",
+        "交付与合作｜可提供纹样数字资产包、应用设计手册、文创样品与联名开发建议，支持按主题或品类进行定制。"
+      ],
+      order: "支持纹样授权、系列文创采购与联名开发。项目编号 MYCC-XM-2026-03。"
+    },
+    {
+      id: "one-meter-garden",
+      title: "一米花园｜社区微更新模块化产品",
+      year: "2026 春季",
+      projectType: "研发项目",
+      status: "可订购",
+      major: "风景园林",
+      cover: "images/community-section.webp",
+      badge: "可订购",
+      lead: "社区景观研发组",
+      team: "一米花园项目组",
+      tags: ["社区微更新","模块化设计","可实施"],
+      intro: [
+        "面向老旧社区边角地、阳台与校园闲置空间，研发由种植箱、坐凳、雨水收集与导视件组成的小尺度更新模块，以较低成本快速形成可停留、可参与的公共空间。",
+        "案例亮点｜方案把空间设计转化为可组合的产品包，提供尺度和材质选型、种植搭配与安装步骤，并预留居民共同维护与儿童自然教育的接口。",
+        "交付与合作｜可提供模块化产品图纸、场景配置方案、预算估算与落地指导，适合街道、社区、学校等主体按模块采购。"
+      ],
+      order: "支持空间诊断、模块组合配置与落地指导。项目编号 MYCC-YF-2026-04。"
+    },
+    {
+      id: "alley-living-room",
+      title: "街巷客厅｜街区第三空间策划工具包",
+      year: "2026 春季",
+      projectType: "研发项目",
+      status: "可订购",
+      major: "城乡规划",
+      cover: "images/community-space.webp",
+      badge: "可订购",
+      lead: "社区观察小组",
+      team: "街巷客厅研发组",
+      tags: ["街区更新","公共生活","策划工具包"],
+      intro: [
+        "聚焦街区消极空间与社区交往需求，研发一套可复制的“街巷客厅”策划工具包，涵盖场地观察、行为地图、居民共创、活动机制与分阶段实施建议。",
+        "案例亮点｜通过日常活动轨迹识别真实使用需求，把一次性的空间改造转化为可持续运营的公共生活方案，兼顾空间、内容与社区关系的同步更新。",
+        "交付与合作｜可提供调研工具、策略图册、空间节点概念方案与运营活动清单，支持街道、社区与商业街区进行定制化应用。"
+      ],
+      order: "支持街区诊断、共创工作坊与策划方案定制。项目编号 MYCC-YF-2026-05。"
+    },
+    {
+      id: "lingxi-care",
+      title: "灵犀伴老｜居家康养交互终端",
+      year: "2026 秋季",
+      projectType: "研发项目",
+      status: "可订购",
       major: "智能工程与创意设计",
-      img: "images/digital-landscape.webp",
-      type: "demo",
-      course: "智能产品创新（演示课程）",
-      team: "设计工程联合组（演示）",
-      teacher: "联合指导组（演示）",
-      tags: ["智能产品","原型","用户测试"],
-      intro: "技术、造型与使用任务的协同验证。以可感知、可操作的实体原型为载体，呈现需求、功能、外观与测试的协同迭代。\n\n核心挑战：怎样把功能可实现性与设计体验放进同一个项目评价体系。\n\n交付说明：演示交付为需求定义、功能原型、外观方案和分轮测试记录。\n\n确认说明（待确认）：当前为待确认演示项目，不对功能成熟度或市场价值作结论。"
+      cover: "images/lingxi-care.svg",
+      badge: "可订购",
+      lead: "智能产品创新项目组",
+      team: "设计工程联合组",
+      tags: ["智慧康养","交互原型","用户体验"],
+      intro: [
+        "面向居家养老场景的轻量交互终端原型，整合日程与服药提醒、亲情留言、紧急呼叫与社区服务入口，用更低门槛的交互方式连接长者、家属与社区。",
+        "案例亮点｜采用大字号、高对比度与实体旋钮的组合交互，并通过多轮可用性测试迭代信息层级、反馈提示与误触保护，让技术真正服务日常使用。",
+        "交付与合作｜可提供需求定义、功能原型、外观方案、交互流程与分轮测试记录，支持与养老机构、社区或硬件企业开展联合试制。"
+      ],
+      order: "支持原型授权、联合研发与小批量试制对接。项目编号 MYCC-YF-2026-06。"
+    },
+    {
+      id: "cloud-gallery",
+      title: "云上展馆｜可复用的数字展陈系统",
+      year: "2026 春季",
+      projectType: "研发项目",
+      status: "可订购",
+      major: "数字媒体技术",
+      cover: "images/digital-gallery.webp",
+      badge: "可订购",
+      lead: "数字展陈研发组",
+      team: "共生档案项目组",
+      tags: ["数字展陈","信息架构","可复用系统"],
+      intro: [
+        "面向学院、文博机构与地方展馆的数字内容展示需求，研发可复用的线上线下一体化展陈系统，覆盖内容组织、导览路径、互动展项与运行维护说明。",
+        "案例亮点｜以“内容单元”代替一次性页面制作，新展品、新主题能够快速组合上线；同时把技术运行、内容理解与空间体验纳入同一套原型测试流程。",
+        "交付与合作｜可提供信息架构、交互原型、界面模板、部署建议与运行手册，支持按展馆规模和主题进行模块化配置。"
+      ],
+      order: "支持系统授权、主题定制与展馆数字化项目共建。项目编号 MYCC-YF-2026-07。"
+    },
+    {
+      id: "sanjiang-night",
+      title: "三江夜游｜城市夜景光影叙事",
+      year: "2026 秋季",
+      projectType: "横向项目",
+      status: "可订购",
+      major: "新媒体艺术",
+      cover: "images/digital-landscape.webp",
+      badge: "可订购",
+      lead: "光影叙事创作组",
+      team: "数字光影跨专业团队",
+      tags: ["文旅夜游","光影影像","在地叙事"],
+      intro: [
+        "围绕城市滨水夜游场景，策划以水岸、桥梁与建筑立面为载体的光影叙事方案，让在地文化以动态影像与互动感应被游客看见。",
+        "案例亮点｜从分镜脚本、视觉母题到投影点位与设备参数形成完整方案，将数字艺术表达与现场技术测试同步推进，适合文旅景区打造差异化夜游内容。",
+        "交付与合作｜可提供概念方案、动态视觉样片、点位规划与实施建议，支持联合投标、景区定制开发与设备供应商协同。"
+      ],
+      order: "支持文旅夜游概念策划、光影内容定制与联合实施。项目编号 MYCC-XM-2026-08。"
     }
   ];
+
+  const seedExhibitions = [
+    {
+      id: "ex-local-visual",
+      title: "地方文化的视觉转译",
+      time: "2026 春季",
+      exhibitionType: "课程展览",
+      major: "艺术设计学",
+      cover: "images/brand-grid.webp",
+      badge: "课程展览",
+      curator: "品牌视觉设计课程组",
+      venue: "创意设计学院展厅 A",
+      tags: ["品牌视觉","地方文化","课程成果"],
+      intro: [
+        "从地方文化、消费场景与视觉系统出发，展出学生在品牌识别、包装与传播物料上的课程成果，观看创意如何回应真实语境。",
+        "参展单元包括《山野有茶》《一盒之间》等课程作品，以“任务—草稿—评审—交付”的完整链路呈现学习如何发生。",
+        "展览以可阅读的过程材料串联最终作品，观众既能看到结果，也能理解学生如何提出问题、回应评审并完成迭代。"
+      ]
+    },
+    {
+      id: "ex-space-life",
+      title: "空间与公共生活",
+      time: "2026 春季",
+      exhibitionType: "课程展览",
+      major: "城乡规划",
+      cover: "images/community-space.webp",
+      badge: "课程展览",
+      curator: "公共空间设计课程组",
+      venue: "设计楼中庭",
+      tags: ["社区营造","公共空间","田野调研"],
+      intro: [
+        "从一张图纸走向真实的公共生活：展览呈现学生围绕社区交往、街区活力与公共活动开展的空间调研与方案推演。",
+        "《共同舞台》《附近的发生》等参展作品，把使用者的行为与时间差异带入设计判断，记录从田野观察到空间策略的完整过程。",
+        "现场同时展示调研笔记、行为地图与阶段模型，让观众看到空间方案背后的证据与选择。"
+      ]
+    },
+    {
+      id: "ex-digital-prototype",
+      title: "数字体验与交互原型",
+      time: "2026 秋季",
+      exhibitionType: "课程展览",
+      major: "数字媒体技术",
+      cover: "images/digital-landscape.webp",
+      badge: "课程展览",
+      curator: "交互媒体创作课程组",
+      venue: "数字媒体实验室",
+      tags: ["交互叙事","数字展陈","原型测试"],
+      intro: [
+        "聚焦屏幕之外的数字体验，展出从交互脚本、生成视觉到实体装置的跨媒体原型，让技术测试与艺术表达彼此修正。",
+        "《流动的风景》《共生档案》《感知之物》等作品将观众行为纳入作品结构，呈现可运行、可体验、可复盘的课程成果。",
+        "展览强调原型的可验证性：每个项目都附有关键测试记录、失败经验与下一轮迭代方向。"
+      ]
+    },
+    {
+      id: "ex-grad-2026",
+      title: "2026届毕业设计展｜向新而行",
+      time: "2026 届",
+      exhibitionType: "毕业展览",
+      major: "产品设计",
+      cover: "images/brand-guidelines.webp",
+      badge: "毕业展览",
+      curator: "创意设计学院毕业设计工作组",
+      venue: "绵阳城市学院美术馆",
+      tags: ["毕业设计","在地设计","成果转化"],
+      intro: [
+        "集中呈现2026届毕业生围绕地方产业、公共生活与数字体验完成的设计作品，以年轻视角回应真实问题，以完整交付检验学习成果。",
+        "展览设置“在地文化、社区生活、数字未来”三条线索，涵盖产品设计、视觉传达、空间设计与数字媒体等方向。",
+        "部分展项同步提供样品、原型与可对接的合作说明，欢迎企业、社区与公众观展交流。"
+      ]
+    },
+    {
+      id: "ex-grad-2025",
+      title: "2025届毕业设计展｜在地生长",
+      time: "2025 届",
+      exhibitionType: "毕业展览",
+      major: "风景园林",
+      cover: "images/community-section.webp",
+      badge: "毕业展览",
+      curator: "创意设计学院毕业设计工作组",
+      venue: "创意设计学院展厅",
+      tags: ["毕业设计","在地生长","社会创新"],
+      intro: [
+        "以“在地生长”为主题，展出毕业生对地方文化、社区空间、生态景观与公共服务的观察与设计回应。",
+        "展览鼓励从身边的一平方米出发，把调研做深、把方案做实，让设计知识在具体的地方关系中生长。",
+        "现场呈现设计说明、过程草图、阶段模型与完成效果，构成一份可被讨论的毕业答卷。"
+      ]
+    }
+  ];
+
+  const seedCourses = [
+    {
+      id: "course-product-system",
+      title: "产品系统设计",
+      major: "产品设计",
+      code: "MYCC-PD-2101",
+      credits: 3,
+      hours: 48,
+      courseType: "项目制",
+      cover: "images/brand-guidelines.webp",
+      badge: "项目制课程",
+      tags: ["项目制","产品系统","可持续包装"],
+      intro: [
+        "以完整产品系统为对象，从用户研究、功能定义到包装与交付形成一条设计链路，训练学生把单点创意转化为可落地的系统方案。",
+        "案例精华｜围绕“一盒之间”可持续包装课题，学生完成包装结构草案、信息规范和场景效果图，把环保理念转化为可讨论的结构与使用决策。"
+      ]
+    },
+    {
+      id: "course-ergonomics",
+      title: "人机工程学",
+      major: "产品设计",
+      code: "MYCC-PD-2202",
+      credits: 2.5,
+      hours: 40,
+      courseType: "案例式",
+      cover: "images/community-space.webp",
+      badge: "案例式课程",
+      tags: ["案例式","人机尺度","可用性"],
+      intro: [
+        "从人的生理、心理与行为特征出发，学习人机尺度、可用性测试与体验评价的基本方法，为产品或空间设计建立可验证的依据。",
+        "案例精华｜以公共座椅、康养终端和校园服务设施为切片，训练学生用观察、访谈与任务测试发现使用痛点，并用数据支持设计修正。"
+      ]
+    },
+    {
+      id: "course-interactive-media",
+      title: "交互媒体创作",
+      major: "新媒体艺术",
+      code: "MYCC-NA-2103",
+      credits: 3,
+      hours: 48,
+      courseType: "项目制",
+      cover: "images/digital-landscape.webp",
+      badge: "项目制课程",
+      tags: ["项目制","交互叙事","数字艺术"],
+      intro: [
+        "融合投影、传感、生成视觉与空间叙事，训练学生从交互脚本到现场测试的完整创作能力，让技术表达服务作品主题。",
+        "案例精华｜课程项目《流动的风景》以观众行为触发数字光影变化，学生经历视觉实验、技术测试、方案评审与现场展演全过程。"
+      ]
+    },
+    {
+      id: "course-generative-art",
+      title: "生成艺术与创意编程",
+      major: "新媒体艺术",
+      code: "MYCC-NA-2202",
+      credits: 2.5,
+      hours: 40,
+      courseType: "案例式",
+      cover: "images/digital-gallery.webp",
+      badge: "案例式课程",
+      tags: ["案例式","生成艺术","创意编程"],
+      intro: [
+        "通过规则、算法与实时数据探索视觉生成的可能，培养用编程思维组织动态图像、声音与互动反馈的能力。",
+        "案例精华｜从粒子系统、流场到数据驱动视觉，以小组共创的方式拆解代表性数字艺术案例，并完成可运行的轻量交互作品。"
+      ]
+    },
+    {
+      id: "course-brand-design",
+      title: "品牌视觉设计",
+      major: "艺术设计学",
+      code: "MYCC-AD-2101",
+      credits: 3,
+      hours: 48,
+      courseType: "项目制",
+      cover: "images/brand-grid.webp",
+      badge: "项目制课程",
+      tags: ["项目制","品牌识别","视觉系统"],
+      intro: [
+        "围绕品牌调研、核心概念、标志系统与应用延展展开教学，帮助学生理解视觉系统如何回应真实商业与传播任务。",
+        "案例精华｜以《山野有茶》为题，把企业模糊的“年轻一点”转化为可讨论、可验证的设计任务，交付品牌标志、包装、菜单与传播模板。"
+      ]
+    },
+    {
+      id: "course-local-culture",
+      title: "地方文化创意设计",
+      major: "艺术设计学",
+      code: "MYCC-AD-2203",
+      credits: 2.5,
+      hours: 40,
+      courseType: "案例式",
+      cover: "images/qiangxiu-pattern.svg",
+      badge: "案例式课程",
+      tags: ["案例式","地方文化","文创转译"],
+      intro: [
+        "从地方文化资源到当代日常用品，学习文化研究、符号提炼、设计转译与产品策划的方法，形成有根、有用、有传播力的设计表达。",
+        "案例精华｜通过地方纹样、传统器物与城市记忆等案例，学生完成从田野采集、素材整理到系列文创提案的微项目，强调来源记录与原创转化。"
+      ]
+    },
+    {
+      id: "course-public-space",
+      title: "公共空间设计",
+      major: "风景园林",
+      code: "MYCC-LA-2102",
+      credits: 3.5,
+      hours: 56,
+      courseType: "项目制",
+      cover: "images/community-section.webp",
+      badge: "项目制课程",
+      tags: ["项目制","公共空间","社区营造"],
+      intro: [
+        "以公共生活为出发点，综合场地调研、功能策划、空间设计与表达，训练学生回应不同使用者需求的空间设计能力。",
+        "案例精华｜课程项目《共同舞台》从社区公共空间更新切入，把不同人群的活动需求转化为可比较的空间方案，并形成节点设计与活动建议。"
+      ]
+    },
+    {
+      id: "course-planting-design",
+      title: "景观植物与种植设计",
+      major: "风景园林",
+      code: "MYCC-LA-2201",
+      credits: 2.5,
+      hours: 40,
+      courseType: "案例式",
+      cover: "images/community-space.webp",
+      badge: "案例式课程",
+      tags: ["案例式","种植设计","生态景观"],
+      intro: [
+        "从植物生态习性、季相变化与空间层次出发，学习种植设计的基本原理、图纸表达与现场配置方法。",
+        "案例精华｜以屋顶花园、社区共享花园与校园微景观为例，分析植物群落如何回应光照、雨水与维护条件，并把生态概念落到可施工的种植方案。"
+      ]
+    },
+    {
+      id: "course-community-workshop",
+      title: "社区规划工作坊",
+      major: "城乡规划",
+      code: "MYCC-UP-2202",
+      credits: 3,
+      hours: 48,
+      courseType: "项目制",
+      cover: "images/community-space.webp",
+      badge: "项目制课程",
+      tags: ["项目制","社区规划","田野调研"],
+      intro: [
+        "把课堂搬进街区，以真实社区问题为对象，通过田野观察、访谈、行为地图与共创工作坊形成可讨论的规划策略。",
+        "案例精华｜《附近的发生》围绕街区第三空间展开调研，学生记录不同时段的使用行为，提出空间更新策略与分阶段实施建议。"
+      ]
+    },
+    {
+      id: "course-urban-design",
+      title: "城市设计",
+      major: "城乡规划",
+      code: "MYCC-UP-2101",
+      credits: 3.5,
+      hours: 56,
+      courseType: "案例式",
+      cover: "images/community-section.webp",
+      badge: "案例式课程",
+      tags: ["案例式","城市设计","空间形态"],
+      intro: [
+        "从城市形态、公共空间与人群活动的关系出发，学习城市设计的分析框架、方案生成与表达方法。",
+        "案例精华｜以街区更新与滨水空间为案例，通过图底分析、剖面研究和场景推演，讨论尺度、密度与公共生活之间的平衡。"
+      ]
+    },
+    {
+      id: "course-smart-product",
+      title: "智能产品创新",
+      major: "智能工程与创意设计",
+      code: "MYCC-IE-2101",
+      credits: 3.5,
+      hours: 56,
+      courseType: "项目制",
+      cover: "images/lingxi-care.svg",
+      badge: "项目制课程",
+      tags: ["项目制","智能产品","原型测试"],
+      intro: [
+        "围绕真实使用任务，将需求洞察、功能定义、硬件原型、外观设计与用户测试放进同一个项目流程，培养跨学科协同与迭代能力。",
+        "案例精华｜《感知之物》以可操作原型验证功能与体验；《灵犀伴老》聚焦居家康养场景，通过多轮测试修正交互与造型方案。"
+      ]
+    },
+    {
+      id: "course-interaction-engineering",
+      title: "交互工程基础",
+      major: "智能工程与创意设计",
+      code: "MYCC-IE-2201",
+      credits: 3,
+      hours: 48,
+      courseType: "案例式",
+      cover: "images/digital-gallery.webp",
+      badge: "案例式课程",
+      tags: ["案例式","传感交互","工程实践"],
+      intro: [
+        "以小型交互装置为载体，学习传感输入、信号处理、反馈输出与系统联调的基础知识，建立从交互想法到可运行原型的工程意识。",
+        "案例精华｜通过数字展陈互动节点、声音装置与智能终端案例，学生练习拆解系统结构、排查故障并记录测试数据。"
+      ]
+    },
+    {
+      id: "course-digital-exhibition",
+      title: "数字展陈设计",
+      major: "数字媒体技术",
+      code: "MYCC-DM-2102",
+      credits: 3,
+      hours: 48,
+      courseType: "项目制",
+      cover: "images/digital-gallery.webp",
+      badge: "项目制课程",
+      tags: ["项目制","数字展陈","信息体验"],
+      intro: [
+        "围绕数字内容的组织、导览与现场交互，学习从信息架构到可运行原型的完整展陈设计流程。",
+        "案例精华｜《共生档案》把观看转化为探索，学生完成内容梳理、导览动线、交互界面与展陈运行说明，并在测试中持续修正体验。"
+      ]
+    },
+    {
+      id: "course-realtime-rendering",
+      title: "实时渲染基础",
+      major: "数字媒体技术",
+      code: "MYCC-DM-2201",
+      credits: 3,
+      hours: 48,
+      courseType: "案例式",
+      cover: "images/digital-landscape.webp",
+      badge: "案例式课程",
+      tags: ["案例式","实时渲染","视觉表达"],
+      intro: [
+        "学习实时渲染管线中的材质、灯光、相机与性能优化基础，理解画面质感与运行效率之间的取舍。",
+        "案例精华｜结合数字景观、虚拟展陈与交互影像案例，进行光照重建与性能对比实验，把“好看”拆解为可复用的技术判断。"
+      ]
+    }
+  ];
+
+  const discussionTopics = ["全部主题","课程设计","课堂管理","评价改革","校企协同","学生反馈"];
+
+  const seedPosts = [
+    {
+      id: "seed-post-01",
+      topic: "课程设计",
+      author: "课程组教师",
+      role: "教师",
+      title: "企业真实题目进课堂，如何守住教学节奏？",
+      body: "这个学期把企业的真实项目带进了课程。需求会变、节点很紧，但学习目标不能跟着摇摆。我的做法是提前约定“哪些可以调整、哪些必须保留”，并把每一次需求变化都变成课堂讨论的材料。\n\n大家会在任务书里写明哪些不可压缩的教学环节？",
+      image: "images/digital-landscape.webp",
+      createdAt: "2026-12-20T09:20:00+08:00",
+      status: "visible",
+      flagged: false,
+      flagReason: [],
+      seed: true
+    },
+    {
+      id: "seed-post-02",
+      topic: "学生反馈",
+      author: "视传方向学生",
+      role: "学生",
+      title: "希望课程评价不只看向最终效果图",
+      body: "作为学生，我希望过程草图、调研记录和每次修改的理由也能被看见。有时最终画面不算最精致，但从第一版到最后一版的进步很大。如果评价只看最终效果，我们就不敢在过程里试错了。",
+      image: "images/brand-grid.webp",
+      createdAt: "2026-12-19T15:40:00+08:00",
+      status: "visible",
+      flagged: false,
+      flagReason: [],
+      seed: true
+    },
+    {
+      id: "seed-post-03",
+      topic: "课堂管理",
+      author: "公共空间设计教师",
+      role: "教师",
+      title: "小组协作里，怎样让每个人的贡献被看见？",
+      body: "小组作业中，总有同学承担了更多推进工作，也有同学在幕后完成调研与排版。除了组内互评，我会让学生提交一页“个人过程记录”，写清自己做了什么、遇到了什么判断。大家还有更轻量的做法吗？",
+      image: "",
+      createdAt: "2026-12-18T11:10:00+08:00",
+      status: "visible",
+      flagged: false,
+      flagReason: [],
+      seed: true
+    },
+    {
+      id: "seed-post-04",
+      topic: "评价改革",
+      author: "产品设计学生",
+      role: "学生",
+      title: "汇报点评能不能少一点“效果不错”，多一点具体建议？",
+      body: "有时候评图听到最多的是“效果不错，继续优化”，但不太确定下一步到底改什么。我更希望老师或同学直接指出：哪里的信息层级不清楚、哪一步验证还不充分，或者推荐一个可以对照的案例。",
+      image: "images/brand-guidelines.webp",
+      createdAt: "2026-12-17T16:25:00+08:00",
+      status: "visible",
+      flagged: false,
+      flagReason: [],
+      seed: true
+    },
+    {
+      id: "seed-post-05",
+      topic: "校企协同",
+      author: "跨专业课程教师",
+      role: "教师",
+      title: "项目任务书进课堂前，需要先约定哪些边界？",
+      body: "最近在和一个社区项目对接。我们希望学生面对真实约束，但不希望把课程变成简单的免费外包。任务书里除了成果清单，是否还应该明确资料开放范围、评审次数、知识产权归属和反馈响应时间？",
+      image: "images/community-space.webp",
+      createdAt: "2026-12-16T10:05:00+08:00",
+      status: "visible",
+      flagged: false,
+      flagReason: [],
+      seed: true
+    },
+    {
+      id: "seed-post-06",
+      topic: "课程设计",
+      author: "数字媒体方向学生",
+      role: "学生",
+      title: "从课堂案例到真实交付，中间还差哪一步？",
+      body: "课堂里我们能把一个装置原型跑通，但到了真实场地，就会遇到网络、光线、供电和观众动线等新问题。希望今后的课程能多留一点现场测试的时间，也欢迎有落地经验的老师同学分享踩过的坑。",
+      image: "images/digital-gallery.webp",
+      createdAt: "2026-12-15T14:30:00+08:00",
+      status: "visible",
+      flagged: false,
+      flagReason: [],
+      seed: true
+    },
+    {
+      id: "seed-post-hidden",
+      topic: "课程设计",
+      author: "系统示例",
+      role: "学生",
+      title: "【已屏蔽示例】扫码进群领取课程资料",
+      body: "加微信领取全部课程资料，更多优惠扫码了解。",
+      image: "",
+      createdAt: "2026-12-14T08:00:00+08:00",
+      status: "hidden",
+      flagged: true,
+      flagReason: ["广告引流"],
+      seed: true
+    }
+  ];
+
 
   /* ================= 2. 头图 7 张卡片：首尾循环 ================= */
   const wrap = document.getElementById('cardsWrap');
@@ -1143,111 +2040,404 @@
     updateDepth();
   });
 
-  /* ================= 3. 作品列表 ================= */
-  const grid = document.getElementById("workGrid");
-  const countDisplay = document.getElementById("countDisplay");
-  const countText = document.getElementById("countText");
-  const emptyState = document.getElementById("emptyState");
-  const zoneTitle = document.getElementById("zoneTitle");
-  const heroCount = document.getElementById("heroCount");
+  /* ================= 3. 状态、工具函数与本地数据 ================= */
+  const ADMIN_CODE = "mycc2026";
+  const STORAGE_KEYS = {
+    posts: "mycc-discussions-v2",
+    projects: "mycc-custom-projects-v1",
+    courses: "mycc-custom-courses-v1"
+  };
+  const ADMIN_SESSION_KEY = "mycc-admin-session";
+  const TAB_CONFIG = {
+    outcomes: {
+      label: "项目成果",
+      desc: "可对接订购的横向项目与研发成果",
+      note: "当前为功能演示用的示例资料，不代表真实可成交项目；教师可在工作台录入经审核的真实成果与订购信息。",
+      unit: "项"
+    },
+    exhibitions: {
+      label: "专题展览",
+      desc: "课程展览与毕业展览 · 以作品列表方式呈现",
+      note: "当前为课程展览与毕业展览的示例资料；点击卡片查看展览主题、策展团队与参展内容。",
+      unit: "场"
+    },
+    courses: {
+      label: "专业课程",
+      desc: "项目制与案例式课程 · 基础信息与案例精华",
+      note: "当前为各专业项目制、案例式课程的示例资料，展示课程代码、学分、学时与案例精华。",
+      unit: "门"
+    },
+    discussions: {
+      label: "教学研讨",
+      desc: "自由发言 · 教师与学生围绕主题配图配文交流",
+      note: "请围绕主题、就事论事、尊重他人并保护个人隐私。系统会提醒不当表达，管理员可屏蔽违规内容。",
+      unit: "条"
+    },
+    workbench: {
+      label: "项目制工作台",
+      desc: "教师录入项目与课程信息 · 发布后同步到对应栏目",
+      note: "教师可在此录入项目成果、专题展览与专业课程信息；演示版保存在当前浏览器。",
+      unit: "项"
+    }
+  };
 
-  function renderGrid(list) {
-    grid.innerHTML = list.map(p => `
-      <a class="work-item" id="${p.id}" data-id="${p.id}" data-type="${p.type}" data-cat="${p.cat}" data-major="${p.major}" href="javascript:void(0)">
+  let customProjects = loadStored(STORAGE_KEYS.projects, []);
+  let customCourses = loadStored(STORAGE_KEYS.courses, []);
+  let posts = loadStored(STORAGE_KEYS.posts, seedPosts);
+  if (!Array.isArray(customProjects)) customProjects = [];
+  if (!Array.isArray(customCourses)) customCourses = [];
+  if (!Array.isArray(posts) || !posts.length) posts = cloneData(seedPosts);
+  let adminMode = false;
+  try { adminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) {}
+
+  function cloneData(value) { return JSON.parse(JSON.stringify(value)); }
+
+  function loadStored(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return cloneData(fallback);
+      return JSON.parse(raw);
+    } catch (_) {
+      return cloneData(fallback);
+    }
+  }
+
+  function saveStored(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      console.warn("本地保存失败", error);
+      return false;
+    }
+  }
+
+  function escapeHTML(value) {
+    const chars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return chars[ch]; });
+  }
+
+  function parseTags(text) {
+    return Array.from(new Set(String(text || "").split(/[,，、;；\n]+/).map(function (s) { return s.trim(); }).filter(Boolean))).slice(0, 8);
+  }
+
+  function splitParagraphs(text) {
+    return String(text || "").trim().split(/\n\s*\n|\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function formatDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value || "");
+    const pad = function (n) { return String(n).padStart(2, "0"); };
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + " " + pad(date.getHours()) + ":" + pad(date.getMinutes());
+  }
+
+  function makeFallbackCover(title, label) {
+    const palette = [
+      ["#17171b", "#e8c67a", "#f7f3e9"],
+      ["#1b2a2a", "#83cab6", "#f3f3ea"],
+      ["#241d18", "#e38d6a", "#f7eee6"],
+      ["#1c2238", "#9eabf2", "#f3f1ea"]
+    ];
+    let hash = 0;
+    String(title).split("").forEach(function (ch) { hash = (hash * 31 + ch.charCodeAt(0)) >>> 0; });
+    const colors = palette[hash % palette.length];
+    const cleanTitle = String(title || "MYCC");
+    const lines = [];
+    for (let i = 0; i < cleanTitle.length && lines.length < 2; i += 11) lines.push(cleanTitle.slice(i, i + 11));
+    const esc = function (text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    const titleSvg = lines.map(function (line, i) {
+      return '<text x="72" y="' + (475 + i * 86) + '" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="72" font-weight="700" fill="' + colors[2] + '">' + esc(line) + '</text>';
+    }).join("");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + colors[0] + '"/><stop offset="1" stop-color="#111114"/></linearGradient></defs>' +
+      '<rect width="900" height="700" fill="url(#g)"/>' +
+      '<circle cx="760" cy="130" r="210" fill="' + colors[1] + '" opacity=".16"/>' +
+      '<circle cx="760" cy="130" r="130" fill="none" stroke="' + colors[1] + '" stroke-width="2" opacity=".55"/>' +
+      '<path d="M72 100 H310" stroke="' + colors[1] + '" stroke-width="5"/>' +
+      '<text x="72" y="82" font-family="Arial, sans-serif" font-size="21" letter-spacing="5" fill="' + colors[1] + '">MYCC · CREATIVE DESIGN</text>' +
+      titleSvg +
+      '<text x="74" y="642" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" letter-spacing="4" fill="' + colors[1] + '">' + esc(label) + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  function compressImageFile(file, maxDimension, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !file.type || !file.type.startsWith("image/")) {
+        reject(new Error("请选择图片文件"));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = function () { reject(new Error("图片读取失败，请重试")); };
+      reader.onload = function () {
+        const img = new Image();
+        img.onerror = function () { reject(new Error("图片无法解析，请更换图片")); };
+        img.onload = function () {
+          const limit = maxDimension || 1200;
+          const scale = Math.min(1, limit / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#f3f1ed";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality || 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function getOutcomes() { return customProjects.filter(function (p) { return p.kind === "outcome"; }).concat(seedOutcomes); }
+  function getExhibitions() { return customProjects.filter(function (p) { return p.kind === "exhibition"; }).concat(seedExhibitions); }
+  function getCourses() { return customCourses.concat(seedCourses); }
+  function updateHeroCount() { $("heroCount").textContent = String(getOutcomes().length); }
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  const grid = $("workGrid");
+  const countDisplay = $("countDisplay");
+  const countText = $("countText");
+  const emptyState = $("emptyState");
+  const zoneTitle = $("zoneTitle");
+  const zoneDesc = $("zoneDesc");
+  const indexNote = $("indexNote");
+  const majorIndexList = $("majorIndexList");
+  const topicIndexList = $("topicIndexList");
+  const workbenchIndexList = $("workbenchIndexList");
+  const discussionPanel = $("discussionPanel");
+  const workbenchPanel = $("workbenchPanel");
+
+  let state = { tab: "outcomes", major: "all", topic: "all", workbenchType: "project" };
+  let currentView = { kind: "outcomes", items: [] };
+  let currentProject = null;
+  let pendingPostImage = "";
+  let pendingPostImageName = "";
+  let pendingProjectCover = "";
+  let pendingProjectCoverName = "";
+  let pendingCourseCover = "";
+  let pendingCourseCoverName = "";
+
+  const tabButtons = Array.from(document.querySelectorAll("#filterBar .filter-btn"));
+  const majorButtons = Array.from(majorIndexList.querySelectorAll("button"));
+  const topicButtons = Array.from(topicIndexList.querySelectorAll("button"));
+  const workbenchButtons = Array.from(workbenchIndexList.querySelectorAll("button"));
+
+  /* ================= 4. 一级目录与作品列表 ================= */
+  function syncIndexLists() {
+    const isWorks = state.tab === "outcomes" || state.tab === "exhibitions" || state.tab === "courses";
+    majorIndexList.hidden = !isWorks;
+    topicIndexList.hidden = state.tab !== "discussions";
+    workbenchIndexList.hidden = state.tab !== "workbench";
+    majorButtons.forEach(function (btn) { btn.classList.toggle("active", btn.dataset.major === "all"); });
+    topicButtons.forEach(function (btn) { btn.classList.toggle("active", btn.dataset.topic === "all"); });
+    workbenchButtons.forEach(function (btn) { btn.classList.toggle("active", btn.dataset.workbench === state.workbenchType); });
+  }
+
+  function setTab(tab) {
+    if (!TAB_CONFIG[tab]) return;
+    state.tab = tab;
+    state.major = "all";
+    state.topic = "all";
+    closeDetail();
+    tabButtons.forEach(function (btn) {
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    indexNote.textContent = TAB_CONFIG[tab].note;
+    if (tab === "workbench") setWorkbenchType("project", true);
+    syncIndexLists();
+    applyView();
+  }
+
+  function applyView() {
+    if (state.tab === "outcomes" || state.tab === "exhibitions" || state.tab === "courses") {
+      discussionPanel.hidden = true;
+      workbenchPanel.hidden = true;
+      renderWorks(state.tab);
+    } else if (state.tab === "discussions") {
+      grid.hidden = true;
+      emptyState.classList.remove("show");
+      workbenchPanel.hidden = true;
+      discussionPanel.hidden = false;
+      renderDiscussions();
+    } else {
+      grid.hidden = true;
+      emptyState.classList.remove("show");
+      discussionPanel.hidden = true;
+      workbenchPanel.hidden = false;
+      renderWorkbench();
+    }
+  }
+
+  function itemsForTab(tab) {
+    if (tab === "outcomes") return getOutcomes();
+    if (tab === "exhibitions") return getExhibitions();
+    return getCourses();
+  }
+
+  function cardMeta(tab, item) {
+    if (tab === "outcomes") return item.year + " · " + item.projectType;
+    if (tab === "exhibitions") return item.time + " · " + item.exhibitionType;
+    return item.code + " · " + item.credits + " 学分 · " + item.hours + " 学时";
+  }
+
+  function cardBadge(tab, item) {
+    if (tab === "outcomes") return { text: item.badge || item.status, cls: item.status === "可订购" ? " orderable" : "" };
+    if (tab === "exhibitions") return { text: item.badge || item.exhibitionType, cls: "" };
+    return { text: item.badge || (item.courseType + "课程"), cls: " course" };
+  }
+
+  function renderWorks(tab) {
+    const cfg = TAB_CONFIG[tab];
+    const base = itemsForTab(tab);
+    const list = state.major === "all" ? base : base.filter(function (item) { return item.major === state.major; });
+    currentView = { kind: tab, items: list };
+    grid.innerHTML = list.map(function (p) {
+      const badge = cardBadge(tab, p);
+      return `
+      <a class="work-item" id="${escapeHTML(p.id)}" data-id="${escapeHTML(p.id)}" data-major="${escapeHTML(p.major)}" href="javascript:void(0)">
         <div class="work-thumb">
-          <img src="${p.img}" alt="${p.title}">
+          <span class="card-badge${badge.cls}">${escapeHTML(badge.text)}</span>
+          <img src="${escapeHTML(p.cover)}" alt="${escapeHTML(p.title)}" loading="lazy">
         </div>
         <div class="work-info">
-          <div class="work-title">${p.title}</div>
-          <div class="work-meta">${p.year}</div>
+          <div class="work-title">${escapeHTML(p.title)}</div>
+          <div class="work-meta">${escapeHTML(cardMeta(tab, p))}</div>
         </div>
       </a>
-    `).join("");
+    `;
+    }).join("");
+    grid.querySelectorAll(".work-item").forEach(function (el) {
+      el.addEventListener("click", function () { openDetail(el.dataset.id); });
+    });
 
-    heroCount.textContent = projects.length;
-    countDisplay.textContent = `0 / ${projects.length}`;
-    countText.textContent = `找到 0 个审核项目与 ${projects.length} 个演示项目`;
-
+    zoneTitle.textContent = state.major === "all" ? cfg.label : state.major;
+    zoneDesc.textContent = state.major === "all" ? cfg.desc : cfg.label + " · " + cfg.desc;
+    indexNote.textContent = cfg.note;
+    countDisplay.textContent = String(list.length).padStart(2, "0") + " / " + String(base.length).padStart(2, "0");
+    countText.textContent = "当前展示 " + list.length + " " + cfg.unit + " · " + cfg.label + "共 " + base.length + " " + cfg.unit;
+    grid.hidden = false;
     grid.style.display = list.length ? "" : "none";
     emptyState.classList.toggle("show", list.length === 0);
-
-    grid.querySelectorAll(".work-item").forEach(el => {
-      el.addEventListener("click", () => openDetail(el.dataset.id));
-    });
   }
 
-  let state = { major: "all", filter: "all" };
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { setTab(btn.dataset.tab); });
+  });
 
-  function applyFilter() {
-    const list = projects.filter(p => {
-      if (state.major !== "all" && p.major !== state.major) return false;
-      if (state.filter !== "all" && p.cat !== state.filter) return false;
-      return true;
-    });
-    renderGrid(list);
-    zoneTitle.textContent = state.major === "all" ? "全部专业" : state.major;
-  }
-
-  const indexBtns = document.querySelectorAll("#majorIndexList button");
-  indexBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      indexBtns.forEach(b => b.classList.remove("active"));
+  majorButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      majorButtons.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
       state.major = btn.dataset.major;
-      applyFilter();
+      if (state.tab === "outcomes" || state.tab === "exhibitions" || state.tab === "courses") renderWorks(state.tab);
     });
   });
 
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
+  topicButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      topicButtons.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
-      state.filter = btn.dataset.filter;
-      applyFilter();
+      state.topic = btn.dataset.topic;
+      if (state.tab === "discussions") renderDiscussions();
     });
   });
 
-  applyFilter();
+  workbenchButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setWorkbenchType(btn.dataset.workbench, true);
+      if (state.tab === "workbench") renderWorkbench();
+    });
+  });
 
-  /* ================= 4. 详情页逻辑 ================= */
-  const overlay = document.getElementById("detailOverlay");
-  const backBtn = document.getElementById("backBtn");
-  const nextBtn = document.getElementById("nextBtn");
+  document.querySelectorAll("[data-tab-link]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      setTab(link.dataset.tabLink);
+      const target = document.getElementById("work");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
-  const detailImg = document.getElementById("detailImg");
-  const detailTitle = document.getElementById("detailTitle");
-  const detailYear = document.getElementById("detailYear");
-  const detailIntro = document.getElementById("detailIntro");
-  const detailMajor = document.getElementById("detailMajor");
-  const detailCourse = document.getElementById("detailCourse");
-  const detailTeam = document.getElementById("detailTeam");
-  const detailTeacher = document.getElementById("detailTeacher");
-  const detailTags = document.getElementById("detailTags");
+  /* ================= 5. 通用详情层 ================= */
+  const overlay = $("detailOverlay");
+  const backBtn = $("backBtn");
+  const nextBtn = $("nextBtn");
+  const detailImg = $("detailImg");
+  const detailTitle = $("detailTitle");
+  const detailYear = $("detailYear");
+  const detailIntro = $("detailIntro");
+  const detailMajor = $("detailMajor");
+  const detailCourse = $("detailCourse");
+  const detailTeam = $("detailTeam");
+  const detailTeacher = $("detailTeacher");
+  const detailTags = $("detailTags");
+  const detailKicker = $("detailKicker");
+  const detailIntroLabel = $("detailIntroLabel");
+  const detailMetaLabel = $("detailMetaLabel");
+  const detailOrder = $("detailOrder");
+  const detailOrderText = $("detailOrderText");
+  const detailOrderLink = $("detailOrderLink");
+  const nextLabel = $("nextLabel");
+  const detailKeys = [$("detailKey1"), $("detailKey2"), $("detailKey3"), $("detailKey4"), $("detailKey5")];
 
-  let currentProject = null;
+  function setDetailMeta(labels, values) {
+    const valueEls = [detailMajor, detailCourse, detailTeam, detailTeacher];
+    labels.forEach(function (label, i) { detailKeys[i].textContent = label; });
+    valueEls.forEach(function (el, i) { el.textContent = values[i] || "—"; });
+  }
 
   function openDetail(id) {
-    const p = projects.find(item => item.id === id);
-    if (!p) return;
-    currentProject = p;
+    const kind = currentView.kind;
+    const item = currentView.items.find(function (entry) { return entry.id === id; });
+    if (!item) return;
+    currentProject = { kind: kind, item: item };
 
-    detailImg.src = p.img;
-    detailImg.alt = p.title;
-    detailTitle.textContent = p.title;
-    detailYear.textContent = p.year;
+    detailImg.src = item.cover;
+    detailImg.alt = item.title + "封面";
+    detailTitle.textContent = item.title;
+    detailIntro.innerHTML = (Array.isArray(item.intro) ? item.intro : splitParagraphs(item.intro))
+      .map(function (text) { return "<p>" + escapeHTML(text) + "</p>"; }).join("");
+    detailTags.innerHTML = (item.tags || []).map(function (tag) { return '<span class="detail-tag">' + escapeHTML(tag) + "</span>"; }).join("");
+    detailOrder.hidden = true;
 
-    detailIntro.innerHTML = p.intro
-      .split("\n\n")
-      .map(t => `<p>${t}</p>`)
-      .join("");
-
-    detailMajor.textContent = p.major;
-    detailCourse.textContent = p.course;
-    detailTeam.textContent = p.team;
-    detailTeacher.textContent = p.teacher;
-
-    detailTags.innerHTML = p.tags.map(t => `<span class="detail-tag">${t}</span>`).join("");
+    if (kind === "outcomes") {
+      detailKicker.textContent = "PROJECT OUTCOME / 项目成果";
+      detailYear.textContent = item.year + " · " + item.status;
+      detailIntroLabel.textContent = "项目介绍";
+      detailMetaLabel.textContent = "项目信息";
+      setDetailMeta(["所属专业", "项目类型", "项目团队", "负责人 / 指导教师", "项目标签"], [item.major, item.projectType, item.team, item.lead, ""]);
+      nextLabel.textContent = "NEXT OUTCOME";
+      nextBtn.textContent = "下一项成果 →";
+      if (item.order && item.status !== "建设中") {
+        detailOrder.hidden = false;
+        detailOrderText.textContent = item.order + " 联系邮箱：creative@mycc.edu.cn";
+        const subject = encodeURIComponent("成果订购咨询｜" + item.title);
+        const body = encodeURIComponent("您好，我们希望了解「" + item.title + "」的订购或合作方式，请与我们联系。");
+        detailOrderLink.href = "mailto:creative@mycc.edu.cn?subject=" + subject + "&body=" + body;
+      }
+    } else if (kind === "exhibitions") {
+      detailKicker.textContent = "EXHIBITION / 专题展览";
+      detailYear.textContent = item.time + " · " + item.exhibitionType;
+      detailIntroLabel.textContent = "展览介绍";
+      detailMetaLabel.textContent = "展览信息";
+      setDetailMeta(["所属专业", "展览类型", "策展团队", "展览地点", "展览标签"], [item.major, item.exhibitionType, item.curator, item.venue, ""]);
+      nextLabel.textContent = "NEXT EXHIBITION";
+      nextBtn.textContent = "下一场展览 →";
+    } else {
+      detailKicker.textContent = "COURSE PROFILE / 专业课程";
+      detailYear.textContent = item.courseType + "课程";
+      detailIntroLabel.textContent = "课程与案例";
+      detailMetaLabel.textContent = "课程信息";
+      setDetailMeta(["所属专业", "课程代码", "学分", "学时", "课程标签"], [item.major, item.code, item.credits + " 学分", item.hours + " 学时", ""]);
+      nextLabel.textContent = "NEXT COURSE";
+      nextBtn.textContent = "下一门课程 →";
+    }
 
     overlay.classList.add("show");
     overlay.setAttribute("aria-hidden", "false");
@@ -1256,23 +2446,615 @@
   }
 
   function closeDetail() {
+    if (!overlay) return;
     overlay.classList.remove("show");
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
   backBtn.addEventListener("click", closeDetail);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("show")) closeDetail();
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && overlay.classList.contains("show")) closeDetail();
   });
-
-  nextBtn.addEventListener("click", () => {
+  nextBtn.addEventListener("click", function () {
     if (!currentProject) return;
-    const idx = projects.findIndex(p => p.id === currentProject.id);
-    const next = projects[(idx + 1) % projects.length];
-    openDetail(next.id);
+    const list = currentView.items;
+    const index = list.findIndex(function (item) { return item.id === currentProject.item.id; });
+    if (index < 0) return;
+    const next = list[(index + 1) % list.length];
+    if (next) openDetail(next.id);
   });
+
+  /* ================= 6. 教学研讨：留言与内容管理 ================= */
+  const discussionForm = $("discussionForm");
+  const discussionList = $("discussionList");
+  const discussionSummary = $("discussionSummary");
+  const discussionCount = $("discussionCount");
+  const moderationFeedback = $("moderationFeedback");
+  const postRole = $("postRole");
+  const postAuthor = $("postAuthor");
+  const postTopic = $("postTopic");
+  const postTitle = $("postTitle");
+  const postBody = $("postBody");
+  const postImage = $("postImage");
+  const postImagePreview = $("postImagePreview");
+  const postImagePreviewImg = $("postImagePreviewImg");
+  const postImageName = $("postImageName");
+  const clearPostImage = $("clearPostImage");
+  const adminState = $("adminState");
+  const adminLoginBtn = $("adminLoginBtn");
+  const adminLogoutBtn = $("adminLogoutBtn");
+  const adminNotice = $("adminNotice");
+
+  const dangerRules = [
+    { label: "不文明用语", re: /傻逼|煞笔|脑残|智障|废物|蠢货|畜生|王八蛋|狗东西|垃圾东西/i },
+    { label: "人身威胁", re: /弄死|打死你|报复你|人肉搜索|人肉你|开盒/i },
+    { label: "广告引流", re: /加微信|加个微信|加我微信|加V|微信号|扫码领取|免费领取|刷单|返利|代写作业|论文代写|优惠券群|进群领/i },
+    { label: "个人隐私", re: /身份证号|家庭住址|手机号码|(?:^|\D)1[3-9]\d{9}(?:\D|$)/ }
+  ];
+  const warningRules = [
+    { label: "情绪化表达", re: /恶心|垃圾|差劲|胡扯|屁话|废话|憋屈|窝火|离谱|忍无可忍|受够了|太差/i }
+  ];
+
+  function analyzeContent(text) {
+    const value = String(text || "");
+    const danger = [];
+    const warn = [];
+    dangerRules.forEach(function (rule) { if (rule.re.test(value)) danger.push(rule.label); });
+    warningRules.forEach(function (rule) { if (rule.re.test(value)) warn.push(rule.label); });
+    const level = danger.length ? "danger" : (warn.length ? "warn" : "ok");
+    const categories = Array.from(new Set(danger.concat(warn)));
+    let message = "内容检查通过，请围绕主题、就事论事地表达。";
+    if (level === "danger") {
+      message = "系统提醒：检测到可能涉及「" + danger.join("、") + "」的内容，当前暂不能发布。请修改措辞、删除广告或隐私信息后再试。";
+    } else if (level === "warn") {
+      message = "系统提醒：检测到可能带有「" + warn.join("、") + "」的措辞。可以继续发布，但会标记为“待复核”；建议就事论事、友善表达。";
+    }
+    return { level: level, categories: categories, message: message };
+  }
+
+  function setFeedback(el, level, message) {
+    if (!message) {
+      el.hidden = true;
+      el.className = "moderation-feedback";
+      el.textContent = "";
+      return;
+    }
+    el.hidden = false;
+    el.className = "moderation-feedback " + level;
+    el.textContent = message;
+  }
+
+  function updateModerationPreview() {
+    const text = (postTitle.value + "\n" + postBody.value).trim();
+    if (!text) { setFeedback(moderationFeedback, "", ""); return; }
+    const check = analyzeContent(text);
+    if (check.level === "ok") setFeedback(moderationFeedback, "", "");
+    else setFeedback(moderationFeedback, check.level, check.message);
+  }
+
+  function renderPostImagePreview() {
+    if (pendingPostImage) {
+      postImagePreview.hidden = false;
+      postImagePreviewImg.src = pendingPostImage;
+      postImageName.textContent = pendingPostImageName || "已选择图片";
+    } else {
+      postImagePreview.hidden = true;
+      postImagePreviewImg.removeAttribute("src");
+      postImageName.textContent = "";
+    }
+  }
+
+  postImage.addEventListener("change", async function () {
+    const file = postImage.files && postImage.files[0];
+    if (!file) return;
+    try {
+      pendingPostImage = await compressImageFile(file, 1200, 0.82);
+      pendingPostImageName = file.name || "已选择图片";
+      renderPostImagePreview();
+    } catch (error) {
+      pendingPostImage = "";
+      pendingPostImageName = "";
+      postImage.value = "";
+      renderPostImagePreview();
+      setFeedback(moderationFeedback, "danger", error.message || "图片处理失败，请更换图片重试。");
+    }
+  });
+  clearPostImage.addEventListener("click", function () {
+    pendingPostImage = "";
+    pendingPostImageName = "";
+    postImage.value = "";
+    renderPostImagePreview();
+  });
+  postTitle.addEventListener("input", updateModerationPreview);
+  postBody.addEventListener("input", updateModerationPreview);
+
+  postTopic.innerHTML = discussionTopics.filter(function (t) { return t !== "全部主题"; }).map(function (topic) {
+    return '<option value="' + escapeHTML(topic) + '">' + escapeHTML(topic) + '</option>';
+  }).join("");
+
+  function updateAdminUI() {
+    adminMode = adminMode === true;
+    adminState.textContent = adminMode ? "管理员模式" : "访客模式";
+    adminState.classList.toggle("on", adminMode);
+    adminLoginBtn.hidden = adminMode;
+    adminLogoutBtn.hidden = !adminMode;
+    adminNotice.hidden = !adminMode;
+  }
+
+  function renderDiscussions() {
+    updateAdminUI();
+    const publicPosts = posts.filter(function (p) { return p.status !== "hidden"; });
+    const publicInTopic = publicPosts.filter(function (p) { return state.topic === "all" || p.topic === state.topic; });
+    const viewPosts = (adminMode ? posts : publicPosts).filter(function (p) { return state.topic === "all" || p.topic === state.topic; })
+      .slice().sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+
+    if (adminMode) {
+      discussionSummary.innerHTML = '<strong id="discussionCount">' + publicInTopic.length + "</strong> 条公开留言 · 管理员视图显示 " + viewPosts.length + " 条（含已屏蔽）";
+    } else {
+      discussionSummary.innerHTML = '<strong id="discussionCount">' + publicInTopic.length + "</strong> 条公开留言 · 教师与学生共同参与";
+    }
+    zoneTitle.textContent = state.topic === "all" ? TAB_CONFIG.discussions.label : state.topic;
+    zoneDesc.textContent = TAB_CONFIG.discussions.desc;
+    countDisplay.textContent = String(publicInTopic.length).padStart(2, "0") + " 条";
+    countText.textContent = state.topic === "all" ? "当前全部公开留言 · 共 " + publicPosts.length + " 条" : "当前主题公开留言 · 全部公开共 " + publicPosts.length + " 条";
+
+    if (!viewPosts.length) {
+      discussionList.innerHTML = '<div class="discussion-empty">这个主题还没有留言。<br>欢迎围绕课程与教学发布第一条观察或提问。</div>';
+      return;
+    }
+
+    discussionList.innerHTML = viewPosts.map(function (p) {
+      const hidden = p.status === "hidden";
+      const roleClass = p.role === "学生" ? " student" : "";
+      const chips = [];
+      if (p.seed) chips.push('<span class="status-chip">示例留言</span>');
+      if (hidden) chips.push('<span class="status-chip blocked">已屏蔽</span>');
+      else if (p.flagged) chips.push('<span class="status-chip pending">待复核 · ' + escapeHTML((p.flagReason || []).join("、") || "系统提醒") + "</span>");
+      else chips.push('<span class="status-chip">已发布</span>');
+      const action = adminMode
+        ? '<div class="admin-actions"><button type="button" class="ghost-btn' + (hidden ? "" : " danger") + '" data-post-action="' + (hidden ? "restore" : "hide") + '" data-id="' + escapeHTML(p.id) + '">' + (hidden ? "恢复显示" : "屏蔽留言") + "</button></div>"
+        : "";
+      return `
+        <article class="post-card${hidden ? " is-hidden" : ""}" data-post-id="${escapeHTML(p.id)}">
+          <div class="post-top">
+            <div class="post-author">
+              <span class="role-badge${roleClass}">${escapeHTML(p.role || "学生")}</span>
+              <strong>${escapeHTML(p.author || "匿名")}</strong>
+              <span class="post-topic"># ${escapeHTML(p.topic)}</span>
+            </div>
+            <time class="post-time">${escapeHTML(formatDate(p.createdAt))}</time>
+          </div>
+          <h4 class="post-title">${escapeHTML(p.title)}</h4>
+          <div class="post-body">${escapeHTML(p.body)}</div>
+          ${p.image ? '<img class="post-image" src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.title) + '配图" loading="lazy">' : ""}
+          <div class="post-footer">
+            <div class="post-statuses">${chips.join("")}</div>
+            ${action}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  discussionForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const role = postRole.value;
+    const author = postAuthor.value.trim();
+    const topic = postTopic.value;
+    const title = postTitle.value.trim();
+    const body = postBody.value.trim();
+    if (!author || !title || !body) {
+      setFeedback(moderationFeedback, "danger", "请补充昵称、标题和正文后再发布。");
+      if (!author) postAuthor.focus(); else if (!title) postTitle.focus(); else postBody.focus();
+      return;
+    }
+    if (body.length < 8) {
+      setFeedback(moderationFeedback, "danger", "正文太短了，请至少写下 8 个字的观察、问题或建议。");
+      postBody.focus();
+      return;
+    }
+    const check = analyzeContent(title + "\n" + body + "\n" + author);
+    if (check.level === "danger") {
+      setFeedback(moderationFeedback, "danger", check.message);
+      return;
+    }
+    const flagged = check.level === "warn";
+    const post = {
+      id: "post-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+      topic: topic,
+      author: author,
+      role: role,
+      title: title,
+      body: body,
+      image: pendingPostImage || "",
+      createdAt: new Date().toISOString(),
+      status: "visible",
+      flagged: flagged,
+      flagReason: flagged ? check.categories : [],
+      seed: false
+    };
+    posts.unshift(post);
+    if (!saveStored(STORAGE_KEYS.posts, posts)) {
+      posts.shift();
+      setFeedback(moderationFeedback, "danger", "保存失败：当前浏览器存储空间不足。请尝试更换更小的配图或清理浏览器存储后重试。");
+      return;
+    }
+    if (state.topic !== "all" && state.topic !== topic) {
+      state.topic = "all";
+      topicButtons.forEach(function (b) { b.classList.toggle("active", b.dataset.topic === "all"); });
+    }
+    renderDiscussions();
+    discussionForm.reset();
+    pendingPostImage = "";
+    pendingPostImageName = "";
+    renderPostImagePreview();
+    setFeedback(moderationFeedback, flagged ? "warn" : "ok",
+      flagged ? "留言已发布，系统已标记为“待复核”：检测到可能带有「" + check.categories.join("、") + "」的措辞，管理员将进行复核。" : "留言已发布，感谢你的真诚表达。");
+  });
+
+  discussionList.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-post-action]");
+    if (!button || !adminMode) return;
+    const post = posts.find(function (p) { return p.id === button.dataset.id; });
+    if (!post) return;
+    const restore = button.dataset.postAction === "restore";
+    if (restore) {
+      post.status = "visible";
+      post.flagged = false;
+      post.flagReason = [];
+    } else {
+      post.status = "hidden";
+      post.flagged = true;
+      if (!post.flagReason || !post.flagReason.length) post.flagReason = ["管理员屏蔽"];
+    }
+    post.moderatedAt = new Date().toISOString();
+    if (!saveStored(STORAGE_KEYS.posts, posts)) {
+      setFeedback(moderationFeedback, "danger", "操作未保存，请检查浏览器存储空间后重试。");
+      return;
+    }
+    renderDiscussions();
+    setFeedback(moderationFeedback, "ok", restore ? "已恢复该留言的公开显示。" : "已屏蔽该留言，公开列表将不再显示。");
+  });
+
+  adminLoginBtn.addEventListener("click", function () {
+    const input = window.prompt("请输入管理员代码");
+    if (input === null) return;
+    if (input.trim() !== ADMIN_CODE) {
+      window.alert("管理员代码不正确。");
+      return;
+    }
+    adminMode = true;
+    try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (_) {}
+    renderDiscussions();
+    setFeedback(moderationFeedback, "ok", "管理员身份验证成功。现在可以复核并屏蔽或恢复留言。");
+  });
+  adminLogoutBtn.addEventListener("click", function () {
+    adminMode = false;
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+    renderDiscussions();
+    setFeedback(moderationFeedback, "ok", "已退出管理员模式。");
+  });
+
+  /* ================= 7. 项目制工作台：教师录入 ================= */
+  const workbenchForm = $("workbenchForm");
+  const wbFeedback = $("wbFeedback");
+  const wbFormTitle = $("wbFormTitle");
+  const wbFormSubtitle = $("wbFormSubtitle");
+  const wbSubmitBtn = $("wbSubmitBtn");
+  const wbProjectFields = $("wbProjectFields");
+  const wbCourseFields = $("wbCourseFields");
+  const wbKind = $("wbKind");
+  const wbProjectType = $("wbProjectType");
+  const wbTitle = $("wbTitle");
+  const wbMajor = $("wbMajor");
+  const wbTime = $("wbTime");
+  const wbLead = $("wbLead");
+  const wbTeam = $("wbTeam");
+  const wbStatus = $("wbStatus");
+  const wbStatusLabelText = $("wbStatusLabelText");
+  const wbTags = $("wbTags");
+  const wbIntro = $("wbIntro");
+  const wbCover = $("wbCover");
+  const wbCoverPreview = $("wbCoverPreview");
+  const wbCoverPreviewImg = $("wbCoverPreviewImg");
+  const wbCoverName = $("wbCoverName");
+  const clearWbCover = $("clearWbCover");
+  const wbCourseName = $("wbCourseName");
+  const wbCourseMajor = $("wbCourseMajor");
+  const wbCourseCode = $("wbCourseCode");
+  const wbCourseCredits = $("wbCourseCredits");
+  const wbCourseHours = $("wbCourseHours");
+  const wbCourseType = $("wbCourseType");
+  const wbCourseTags = $("wbCourseTags");
+  const wbCourseIntro = $("wbCourseIntro");
+  const wbCourseCover = $("wbCourseCover");
+  const wbCourseCoverPreview = $("wbCourseCoverPreview");
+  const wbCourseCoverPreviewImg = $("wbCourseCoverPreviewImg");
+  const wbCourseCoverName = $("wbCourseCoverName");
+  const clearWbCourseCover = $("clearWbCourseCover");
+  const recentEntries = $("recentEntries");
+
+  const PROJECT_TYPES_BY_KIND = {
+    outcome: ["研发项目", "横向项目"],
+    exhibition: ["课程展览", "毕业展览"]
+  };
+  const PROJECT_STATUS_BY_KIND = {
+    outcome: ["可订购", "预约咨询", "建设中"],
+    exhibition: ["公开展出", "筹备中"]
+  };
+
+  function syncProjectKindOptions() {
+    const kind = wbKind.value;
+    const types = PROJECT_TYPES_BY_KIND[kind] || PROJECT_TYPES_BY_KIND.outcome;
+    wbProjectType.innerHTML = types.map(function (t) { return '<option value="' + escapeHTML(t) + '">' + escapeHTML(t) + "</option>"; }).join("");
+    const statuses = PROJECT_STATUS_BY_KIND[kind] || PROJECT_STATUS_BY_KIND.outcome;
+    const previousStatus = wbStatus.value;
+    wbStatus.innerHTML = statuses.map(function (s) { return '<option value="' + escapeHTML(s) + '">' + escapeHTML(s) + "</option>"; }).join("");
+    if (statuses.includes(previousStatus)) wbStatus.value = previousStatus;
+    wbStatusLabelText.textContent = kind === "outcome" ? "对接状态" : "展览状态";
+    wbSubmitBtn.textContent = kind === "outcome" ? "发布到项目成果 →" : "发布到专题展览 →";
+  }
+
+  function renderProjectCoverPreview() {
+    if (pendingProjectCover) {
+      wbCoverPreview.hidden = false;
+      wbCoverPreviewImg.src = pendingProjectCover;
+      wbCoverName.textContent = pendingProjectCoverName || "已选择图片";
+    } else {
+      wbCoverPreview.hidden = true;
+      wbCoverPreviewImg.removeAttribute("src");
+      wbCoverName.textContent = "";
+    }
+  }
+
+  function renderCourseCoverPreview() {
+    if (pendingCourseCover) {
+      wbCourseCoverPreview.hidden = false;
+      wbCourseCoverPreviewImg.src = pendingCourseCover;
+      wbCourseCoverName.textContent = pendingCourseCoverName || "已选择图片";
+    } else {
+      wbCourseCoverPreview.hidden = true;
+      wbCourseCoverPreviewImg.removeAttribute("src");
+      wbCourseCoverName.textContent = "";
+    }
+  }
+
+  wbKind.addEventListener("change", syncProjectKindOptions);
+
+  wbCover.addEventListener("change", async function () {
+    const file = wbCover.files && wbCover.files[0];
+    if (!file) return;
+    try {
+      pendingProjectCover = await compressImageFile(file, 1400, 0.82);
+      pendingProjectCoverName = file.name || "已选择图片";
+      renderProjectCoverPreview();
+    } catch (error) {
+      pendingProjectCover = "";
+      pendingProjectCoverName = "";
+      wbCover.value = "";
+      renderProjectCoverPreview();
+      setFeedback(wbFeedback, "danger", error.message || "图片处理失败，请更换图片重试。");
+    }
+  });
+  clearWbCover.addEventListener("click", function () {
+    pendingProjectCover = "";
+    pendingProjectCoverName = "";
+    wbCover.value = "";
+    renderProjectCoverPreview();
+  });
+
+  wbCourseCover.addEventListener("change", async function () {
+    const file = wbCourseCover.files && wbCourseCover.files[0];
+    if (!file) return;
+    try {
+      pendingCourseCover = await compressImageFile(file, 1400, 0.82);
+      pendingCourseCoverName = file.name || "已选择图片";
+      renderCourseCoverPreview();
+    } catch (error) {
+      pendingCourseCover = "";
+      pendingCourseCoverName = "";
+      wbCourseCover.value = "";
+      renderCourseCoverPreview();
+      setFeedback(wbFeedback, "danger", error.message || "图片处理失败，请更换图片重试。");
+    }
+  });
+  clearWbCourseCover.addEventListener("click", function () {
+    pendingCourseCover = "";
+    pendingCourseCoverName = "";
+    wbCourseCover.value = "";
+    renderCourseCoverPreview();
+  });
+
+  function setWorkbenchType(type, resetForm) {
+    state.workbenchType = type === "course" ? "course" : "project";
+    if (resetForm) {
+      workbenchForm.reset();
+      pendingProjectCover = "";
+      pendingProjectCoverName = "";
+      pendingCourseCover = "";
+      pendingCourseCoverName = "";
+      renderProjectCoverPreview();
+      renderCourseCoverPreview();
+      setFeedback(wbFeedback, "", "");
+      syncProjectKindOptions();
+    }
+    const isProject = state.workbenchType === "project";
+    wbProjectFields.hidden = !isProject;
+    wbCourseFields.hidden = isProject;
+    wbProjectFields.querySelectorAll("input, select, textarea").forEach(function (el) { el.disabled = !isProject; });
+    wbCourseFields.querySelectorAll("input, select, textarea").forEach(function (el) { el.disabled = isProject; });
+    workbenchButtons.forEach(function (btn) { btn.classList.toggle("active", btn.dataset.workbench === state.workbenchType); });
+    wbFormTitle.textContent = isProject ? "录入项目信息" : "录入课程信息";
+    wbFormSubtitle.textContent = isProject ? "提交后立即进入「项目成果」或「专题展览」栏目。" : "提交后立即进入「专业课程」栏目，展示课程基础信息与案例精华。";
+    wbSubmitBtn.textContent = isProject ? (wbKind.value === "exhibition" ? "发布到专题展览 →" : "发布到项目成果 →") : "发布到专业课程 →";
+  }
+
+  function recentKindLabel(item) {
+    if (item.kind === "course") return "课程";
+    return item.kind === "exhibition" ? "展览" : "成果";
+  }
+
+  function renderRecentEntries() {
+    const items = customProjects.concat(customCourses).slice().sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+    if (!items.length) {
+      recentEntries.innerHTML = '<div class="recent-empty">还没有新增记录。填写上方表单并发布后，会显示在这里，并同步到对应栏目。</div>';
+      return;
+    }
+    recentEntries.innerHTML = items.map(function (item) {
+      return `
+        <div class="entry-row">
+          <div class="entry-main">
+            <span class="entry-kind">${escapeHTML(recentKindLabel(item))}</span>
+            <span class="entry-title">${escapeHTML(item.title)}</span>
+          </div>
+          <div class="entry-side">
+            <span>${escapeHTML(formatDate(item.createdAt))}</span>
+            <button type="button" class="ghost-btn danger" data-remove-kind="${item.kind === "course" ? "course" : "project"}" data-remove-id="${escapeHTML(item.id)}">撤回录入</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderWorkbench() {
+    setWorkbenchType(state.workbenchType, false);
+    zoneTitle.textContent = TAB_CONFIG.workbench.label;
+    zoneDesc.textContent = TAB_CONFIG.workbench.desc;
+    indexNote.textContent = TAB_CONFIG.workbench.note;
+    countDisplay.textContent = String(customProjects.length + customCourses.length).padStart(2, "0");
+    countText.textContent = "当前浏览器已保存 " + customProjects.length + " 个项目、" + customCourses.length + " 门课程录入";
+    renderRecentEntries();
+  }
+
+  recentEntries.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-remove-id]");
+    if (!button) return;
+    const kind = button.dataset.removeKind;
+    const id = button.dataset.removeId;
+    if (kind === "course") {
+      customCourses = customCourses.filter(function (item) { return item.id !== id; });
+      if (!saveStored(STORAGE_KEYS.courses, customCourses)) {
+        customCourses = loadStored(STORAGE_KEYS.courses, []);
+        setFeedback(wbFeedback, "danger", "撤回失败，请检查浏览器存储后重试。");
+        return;
+      }
+    } else {
+      customProjects = customProjects.filter(function (item) { return item.id !== id; });
+      if (!saveStored(STORAGE_KEYS.projects, customProjects)) {
+        customProjects = loadStored(STORAGE_KEYS.projects, []);
+        setFeedback(wbFeedback, "danger", "撤回失败，请检查浏览器存储后重试。");
+        return;
+      }
+    }
+    setFeedback(wbFeedback, "ok", "已撤回该条录入，对应栏目已同步更新。");
+    renderWorkbench();
+    updateHeroCount();
+  });
+
+  workbenchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!workbenchForm.checkValidity()) {
+      workbenchForm.reportValidity();
+      return;
+    }
+    setFeedback(wbFeedback, "", "");
+    if (state.workbenchType === "course") submitCourseEntry();
+    else submitProjectEntry();
+  });
+
+  function submitProjectEntry() {
+    const kind = wbKind.value === "exhibition" ? "exhibition" : "outcome";
+    const projectType = wbProjectType.value;
+    const title = wbTitle.value.trim();
+    const major = wbMajor.value;
+    const time = wbTime.value.trim();
+    const lead = wbLead.value.trim();
+    const team = wbTeam.value.trim();
+    const status = wbStatus.value;
+    const tags = parseTags(wbTags.value);
+    const intro = splitParagraphs(wbIntro.value);
+    if (!title || !time || !lead || !team || !intro.length) {
+      setFeedback(wbFeedback, "danger", "请完整填写名称、时间、负责人、团队和简介后再发布。");
+      return;
+    }
+    const id = "custom-" + kind + "-" + Date.now();
+    const now = new Date().toISOString();
+    let record;
+    if (kind === "outcome") {
+      record = {
+        id: id, kind: "outcome", custom: true, createdAt: now,
+        title: title, year: time, projectType: projectType, status: status, major: major,
+        cover: pendingProjectCover || makeFallbackCover(title, projectType), badge: status,
+        lead: lead, team: team, tags: tags.length ? tags : [projectType, major],
+        intro: intro,
+        order: "支持成果订购、联合研发与合作对接。项目编号 " + id.toUpperCase() + "。"
+      };
+    } else {
+      record = {
+        id: id, kind: "exhibition", custom: true, createdAt: now,
+        title: title, time: time, exhibitionType: projectType, major: major,
+        cover: pendingProjectCover || makeFallbackCover(title, projectType), badge: projectType,
+        curator: team, venue: "创意设计学院展厅", lead: lead, team: team,
+        tags: tags.length ? tags : [projectType, major], intro: intro, order: ""
+      };
+    }
+    customProjects.unshift(record);
+    if (!saveStored(STORAGE_KEYS.projects, customProjects)) {
+      customProjects.shift();
+      setFeedback(wbFeedback, "danger", "保存失败：当前浏览器存储空间不足，请更换更小的图片或清理存储后重试。");
+      return;
+    }
+    workbenchForm.reset();
+    pendingProjectCover = "";
+    pendingProjectCoverName = "";
+    renderProjectCoverPreview();
+    syncProjectKindOptions();
+    renderWorkbench();
+    updateHeroCount();
+    const targetLabel = kind === "outcome" ? "项目成果" : "专题展览";
+    setFeedback(wbFeedback, "ok", "已发布到「" + targetLabel + "」栏目，可在页面上方切换查看。");
+  }
+
+  function submitCourseEntry() {
+    const name = wbCourseName.value.trim();
+    const major = wbCourseMajor.value;
+    const code = wbCourseCode.value.trim();
+    const credits = Number(wbCourseCredits.value);
+    const hours = Number(wbCourseHours.value);
+    const courseType = wbCourseType.value;
+    const tags = parseTags(wbCourseTags.value);
+    const intro = splitParagraphs(wbCourseIntro.value);
+    if (!name || !code || !Number.isFinite(credits) || credits <= 0 || !Number.isFinite(hours) || hours <= 0 || !intro.length) {
+      setFeedback(wbFeedback, "danger", "请完整填写课程名称、代码、学分、学时和课程简介。");
+      return;
+    }
+    const id = "custom-course-" + Date.now();
+    const record = {
+      id: id, kind: "course", custom: true, createdAt: new Date().toISOString(),
+      title: name, major: major, code: code, credits: credits, hours: hours, courseType: courseType,
+      cover: pendingCourseCover || makeFallbackCover(name, courseType + "课程"), badge: courseType + "课程",
+      tags: tags.length ? tags : [courseType, major], intro: intro
+    };
+    customCourses.unshift(record);
+    if (!saveStored(STORAGE_KEYS.courses, customCourses)) {
+      customCourses.shift();
+      setFeedback(wbFeedback, "danger", "保存失败：当前浏览器存储空间不足，请更换更小的图片或清理存储后重试。");
+      return;
+    }
+    workbenchForm.reset();
+    pendingCourseCover = "";
+    pendingCourseCoverName = "";
+    renderCourseCoverPreview();
+    renderWorkbench();
+    setFeedback(wbFeedback, "ok", "已发布到「专业课程」栏目，可在页面上方切换查看。");
+  }
+
+  /* ================= 8. 初始化 ================= */
+  syncProjectKindOptions();
+  updateHeroCount();
+  setTab("outcomes");
+
 </script>
 
 </body>
