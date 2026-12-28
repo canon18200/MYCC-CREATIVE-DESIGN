@@ -59,8 +59,8 @@
   <path d="M73 346H400" stroke="#eebf68" stroke-width="3"/>
   <text x="74" y="404" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" letter-spacing="2" fill="#c2d8d5">大字号界面 · 实体旋钮 · 亲情互联</text>
   <text x="74" y="443" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" letter-spacing="2" fill="#c2d8d5">把提醒、呼叫与陪伴放进一次轻触</text>
-  <rect x="73" y="494" width="174" height="49" rx="24.5" fill="#eebf68"/>
-  <text x="111" y="526" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#13272d">CARE / CONNECT</text>
+  <rect x="73" y="494" width="224" height="49" rx="24.5" fill="#eebf68"/>
+  <text x="96" y="526" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2.5" fill="#13272d">CARE / CONNECT</text>
   <g fill="#9bd8ca" opacity=".55">
     <circle cx="77" cy="616" r="4"/><circle cx="95" cy="616" r="4"/><circle cx="113" cy="616" r="4"/>
     <circle cx="131" cy="616" r="4"/><circle cx="149" cy="616" r="4"/><circle cx="167" cy="616" r="4"/>
