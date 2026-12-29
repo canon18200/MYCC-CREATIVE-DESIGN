@@ -1317,6 +1317,12 @@
   .admin-cover-row img{ width:190px; height:127px; object-fit:cover; display:block; flex:none; border:1px solid var(--line); background:#e9e7e2; }
   .admin-cover-controls{ flex:1; min-width:220px; display:flex; flex-direction:column; gap:10px; }
 
+  .admin-work-comments{ margin-top:28px; padding:24px 24px 22px; border:1px solid var(--line); background:#fff; }
+  .admin-work-comments-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:16px; }
+  .admin-work-comments-head h3{ display:flex; align-items:baseline; gap:8px; margin-bottom:6px; font-size:17px; font-weight:800; letter-spacing:-.01em; color:#151515; }
+  .admin-work-comments-head h3 span{ font-size:9.5px; font-weight:600; letter-spacing:.12em; color:var(--soft); }
+  .admin-work-comments-note{ max-width:720px; font-size:11.5px; line-height:1.8; color:var(--muted); }
+  .admin-work-comments .admin-count{ flex:none; padding-top:3px; }
   .admin-comment-list{ display:flex; flex-direction:column; gap:9px; }
   .admin-comment{ background:#fff; border:1px solid var(--line); padding:14px 16px; }
   .admin-comment.is-hidden{ border-style:dashed; background:#faf7f4; }
@@ -1367,6 +1373,7 @@
     .admin-record > img{ width:64px; height:48px; }
     .admin-record-actions{ grid-column:1/-1; justify-content:flex-start; }
     .admin-login-card{ padding:30px 22px 24px; }
+    .admin-work-comments{ padding:19px 16px 17px; }
     .admin-float{ right:14px; bottom:14px; padding:10px 14px; font-size:10.5px; }
   }
   @media (max-width: 520px){
@@ -1375,6 +1382,7 @@
     .admin-login-card h2{ font-size:28px; }
     .admin-quick-grid{ grid-template-columns:1fr; }
     .admin-form{ padding:18px 15px; }
+    .admin-work-comments{ margin-top:20px; padding:17px 13px 15px; }
     .admin-cover-row{ padding:11px; }
     .admin-cover-row img{ width:100%; height:auto; aspect-ratio:4/3; }
     .admin-top-actions{ width:100%; }
@@ -1893,7 +1901,6 @@
           <button type="button" data-admin-section="outcomes"><span>03</span>项目成果</button>
           <button type="button" data-admin-section="exhibitions"><span>04</span>专题展览作品</button>
           <button type="button" data-admin-section="courses"><span>05</span>专业课程</button>
-          <button type="button" data-admin-section="comments"><span>06</span>评论管理</button>
         </nav>
         <div class="admin-side-bottom">
           <button type="button" class="admin-side-btn" id="adminResetContentBtn">恢复初始示例内容</button>
@@ -4516,8 +4523,7 @@
     copy: "头部与站点文案",
     outcomes: "项目成果管理",
     exhibitions: "专题展览作品管理",
-    courses: "专业课程管理",
-    comments: "评论管理"
+    courses: "专业课程管理"
   };
 
   const ADMIN_WORK_SCHEMAS = {
@@ -4718,7 +4724,6 @@
     if (adminEditingWork) { renderAdminWorkEditor(); return; }
     if (adminSection === "overview") renderAdminOverview();
     else if (adminSection === "copy") renderAdminCopyForm();
-    else if (adminSection === "comments") renderAdminComments();
     else renderAdminWorkList(adminSection);
   }
 
@@ -4747,14 +4752,12 @@
       <div class="admin-grid-2">
         <div class="admin-card">
           <h3>内容编辑中心</h3>
-          <p>所有修改会立即同步到前台页面，并保存在当前浏览器。当前有 ${editCount} 条示例内容存在编辑记录。</p>
+          <p>所有修改会立即同步到前台页面，并保存在当前浏览器。当前有 ${editCount} 条示例内容存在编辑记录。评论不单独设置管理板块，请进入对应作品的“编辑内容”，在编辑页面最下方屏蔽或删除该作品的评论。</p>
           <div class="admin-quick-grid">
             <button type="button" class="admin-quick" data-admin-go="copy"><strong>头部与站点文案</strong><span>首屏标题、说明、栏目描述、页尾品牌与联系方式</span></button>
             <button type="button" class="admin-quick" data-admin-go="outcomes"><strong>项目成果</strong><span>编辑成果标题、专业、封面、简介与订购说明</span></button>
             <button type="button" class="admin-quick" data-admin-go="exhibitions"><strong>专题展览作品</strong><span>编辑课程展览、毕业展览的标题、届次与介绍</span></button>
             <button type="button" class="admin-quick" data-admin-go="courses"><strong>专业课程</strong><span>编辑课程代码、学分、学时、案例图片与简介</span></button>
-            <button type="button" class="admin-quick" data-admin-go="comments"><strong>评论管理</strong><span>编辑评论内容，屏蔽或恢复公开显示</span></button>
-            <button type="button" class="admin-quick" data-admin-go="copy"><strong>首页 Hero 文案</strong><span>主标题、副标题、统计说明与底部水印</span></button>
           </div>
         </div>
         <div class="admin-card">
@@ -4836,7 +4839,7 @@
     adminContent.innerHTML = `
       <button type="button" class="admin-back" data-admin-work-back>← 返回${escapeHTML(schema.label)}列表</button>
       <div class="admin-editor-title">编辑${escapeHTML(schema.label)} · ${escapeHTML(item.title)}</div>
-      <div class="admin-editor-sub">保存后立即同步到前台列表、作品详情和头部轮播卡片（如为头部对应成果）。</div>
+      <div class="admin-editor-sub">保存后立即同步到前台列表、作品详情和头部轮播卡片（如为头部对应成果）。编辑页面的最下方可管理该作品的全部评论。</div>
       <form id="adminWorkForm" class="admin-form" data-kind="${kind}" novalidate>
         <div class="admin-cover-row">
           <img id="adminCoverPreview" src="${escapeHTML(item.cover)}" alt="封面预览">
@@ -4857,6 +4860,7 @@
           <button type="submit" class="primary-btn" id="adminWorkSaveBtn">保存修改 →</button>
         </div>
       </form>
+      ${adminWorkCommentsHTML(item.id)}
     `;
   }
 
@@ -4981,42 +4985,58 @@
     renderAdmin();
   }
 
-  function renderAdminComments() {
-    const all = collectAdminComments();
-    const hiddenCount = all.filter(function (row) { return row.comment.status === "hidden"; }).length;
-    adminContent.innerHTML = `
-      <p class="admin-section-intro">集中管理所有作品详情下的评论：可编辑作者、身份、标题与正文，可将不当评论屏蔽或恢复显示。被屏蔽评论对普通访客隐藏。</p>
-      <div class="admin-toolbar"><span class="admin-count">共 ${all.length} 条评论 · 公开 ${all.length - hiddenCount} 条 · 已屏蔽 ${hiddenCount} 条</span></div>
-      ${all.length ? '<div class="admin-comment-list">' + all.map(function (row) {
-        const c = row.comment;
-        const hidden = c.status === "hidden";
-        const chips = [];
-        if (hidden) chips.push('<span class="status-chip blocked">已屏蔽</span>');
-        else if (c.flagged) chips.push('<span class="status-chip pending">待复核</span>');
-        else chips.push('<span class="status-chip">公开展示</span>');
-        if (c.seed) chips.push('<span class="comment-seed">示例讨论</span>');
-        return `<div class="admin-comment${hidden ? " is-hidden" : ""}">
-          <div class="admin-comment-head">
-            <div class="admin-comment-who">
-              ${c.role ? '<span class="role-badge' + (c.role === "学生" ? " student" : "") + '">' + escapeHTML(c.role) + "</span>" : ""}
-              <strong>${escapeHTML(c.author || "匿名")}</strong>
-              <span class="admin-comment-work">${escapeHTML(row.workTitle)}</span>
-              <span class="admin-status-row">${chips.join("")}</span>
-            </div>
-            <time class="admin-comment-date">${escapeHTML(formatDate(c.createdAt))}</time>
+  function adminWorkCommentsHTML(workId) {
+    const thread = workSocial[workId];
+    const all = (thread && Array.isArray(thread.comments) ? thread.comments : []).slice()
+      .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+    const hiddenCount = all.filter(function (c) { return c.status === "hidden"; }).length;
+    const work = findAnyWork(workId);
+    const rows = all.map(function (c) {
+      const hidden = c.status === "hidden";
+      const chips = [];
+      if (hidden) chips.push('<span class="status-chip blocked">已屏蔽</span>');
+      else if (c.flagged) chips.push('<span class="status-chip pending">待复核</span>');
+      else chips.push('<span class="status-chip">公开展示</span>');
+      if (c.seed) chips.push('<span class="comment-seed">示例讨论</span>');
+      return `<div class="admin-comment${hidden ? " is-hidden" : ""}">
+        <div class="admin-comment-head">
+          <div class="admin-comment-who">
+            ${c.role ? '<span class="role-badge' + (c.role === "学生" ? " student" : "") + '">' + escapeHTML(c.role) + "</span>" : ""}
+            <strong>${escapeHTML(c.author || "匿名")}</strong>
+            <span class="admin-status-row">${chips.join("")}</span>
           </div>
-          ${c.title ? '<div class="admin-comment-title">' + escapeHTML(c.title) + "</div>" : ""}
-          <div class="admin-comment-body">${escapeHTML(c.body || "")}</div>
-          <div class="admin-comment-foot">
-            <span class="admin-comment-date">评论 ID：${escapeHTML(c.id)}${c.editedAt ? " · 已编辑" : ""}</span>
-            <div class="admin-comment-actions">
-              <button type="button" class="ghost-btn" data-admin-edit-comment="${escapeHTML(c.id)}" data-work-id="${escapeHTML(row.workId)}">编辑内容</button>
-              <button type="button" class="ghost-btn${hidden ? "" : " danger"}" data-admin-comment-toggle="${hidden ? "visible" : "hidden"}" data-comment-id="${escapeHTML(c.id)}" data-work-id="${escapeHTML(row.workId)}">${hidden ? "恢复显示" : "屏蔽评论"}</button>
-            </div>
+          <time class="admin-comment-date">${escapeHTML(formatDate(c.createdAt))}</time>
+        </div>
+        ${c.title ? '<div class="admin-comment-title">' + escapeHTML(c.title) + "</div>" : ""}
+        <div class="admin-comment-body">${escapeHTML(c.body || "")}</div>
+        <div class="admin-comment-foot">
+          <span class="admin-comment-date">评论 ID：${escapeHTML(c.id)}${c.editedAt ? " · 已编辑" : ""}</span>
+          <div class="admin-comment-actions">
+            <button type="button" class="ghost-btn" data-admin-edit-comment="${escapeHTML(c.id)}" data-work-id="${escapeHTML(workId)}">编辑内容</button>
+            <button type="button" class="ghost-btn${hidden ? "" : " danger"}" data-admin-comment-toggle="${hidden ? "visible" : "hidden"}" data-comment-id="${escapeHTML(c.id)}" data-work-id="${escapeHTML(workId)}">${hidden ? "恢复显示" : "屏蔽评论"}</button>
+            <button type="button" class="ghost-btn danger" data-admin-comment-delete="${escapeHTML(c.id)}" data-work-id="${escapeHTML(workId)}">删除评论</button>
           </div>
-        </div>`;
-      }).join("") + "</div>" : '<div class="admin-empty">暂时没有评论。</div>'}
-    `;
+        </div>
+      </div>`;
+    }).join("");
+    return `<section class="admin-work-comments" id="adminWorkComments">
+      <div class="admin-work-comments-head">
+        <div>
+          <h3>作品评论 <span>COMMENTS</span></h3>
+          <p class="admin-work-comments-note">这里显示${work ? "《" + escapeHTML(work.title) + "》" : "该作品"}下的全部评论（包括已屏蔽内容）。可逐条编辑、屏蔽／恢复或删除；删除后无法恢复。</p>
+        </div>
+        <span class="admin-count">共 ${all.length} 条 · 公开 ${all.length - hiddenCount} 条 · 已屏蔽 ${hiddenCount} 条</span>
+      </div>
+      ${all.length ? '<div class="admin-comment-list">' + rows + "</div>" : '<div class="admin-empty">这个作品还没有评论。</div>'}
+    </section>`;
+  }
+
+  function refreshAdminWorkComments() {
+    const current = $("adminWorkComments");
+    if (!current || !adminEditingWork) return;
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = adminWorkCommentsHTML(adminEditingWork.id).trim();
+    if (wrapper.firstElementChild) current.replaceWith(wrapper.firstElementChild);
   }
 
   function renderAdminCommentEditor() {
@@ -5031,7 +5051,7 @@
     }
     const work = findAnyWork(info.workId);
     adminContent.innerHTML = `
-      <button type="button" class="admin-back" data-admin-comment-back>← 返回评论列表</button>
+      <button type="button" class="admin-back" data-admin-comment-back>← 返回作品编辑</button>
       <div class="admin-editor-title">编辑评论 · ${escapeHTML(c.author || "匿名")}</div>
       <div class="admin-editor-sub">所属作品：${escapeHTML(work ? work.title : info.workId)} · 评论 ID：${escapeHTML(c.id)}</div>
       <form id="adminCommentForm" class="admin-form" novalidate>
@@ -5101,6 +5121,8 @@
     adminEditingComment = null;
     setAdminNotice("评论已保存，作品详情页的讨论区已同步更新。", "ok");
     renderAdmin();
+    const commentsSection = $("adminWorkComments");
+    if (commentsSection) commentsSection.scrollIntoView({ block: "start" });
   }
 
   function adminToggleCommentStatus(workId, commentId, status) {
@@ -5121,11 +5143,29 @@
       Object.keys(c).forEach(function (key) { delete c[key]; });
       Object.assign(c, previous);
       setAdminNotice("操作未保存，请检查浏览器存储后重试。", "danger");
-      renderAdminComments();
+      refreshAdminWorkComments();
       return;
     }
     setAdminNotice(c.status === "hidden" ? "评论已屏蔽，访客与普通用户将不再看到。" : "评论已恢复公开显示。", "ok");
-    renderAdminComments();
+    refreshAdminWorkComments();
+  }
+
+  function adminDeleteComment(workId, commentId) {
+    const thread = workSocial[workId];
+    if (!thread || !Array.isArray(thread.comments)) return;
+    const index = thread.comments.findIndex(function (x) { return x.id === commentId; });
+    if (index < 0) return;
+    const removed = thread.comments[index];
+    if (!window.confirm("确定删除 " + (removed.author || "匿名") + " 的这条评论吗？删除后无法恢复。")) return;
+    thread.comments.splice(index, 1);
+    if (!saveStored(STORAGE_KEYS.workSocial, workSocial)) {
+      thread.comments.splice(index, 0, removed);
+      setAdminNotice("删除失败：浏览器存储空间不足，评论未被删除。", "danger");
+      refreshAdminWorkComments();
+      return;
+    }
+    setAdminNotice("评论已删除，作品详情页的讨论区已同步移除该条评论。", "ok");
+    refreshAdminWorkComments();
   }
 
   adminEntryLink.addEventListener("click", function (event) {
@@ -5194,12 +5234,19 @@
     }
     if (event.target.closest("[data-admin-comment-back]")) {
       adminEditingComment = null; setAdminNotice("", ""); renderAdmin();
-      const main = document.querySelector(".admin-main"); if (main) main.scrollTop = 0;
+      const commentsSection = $("adminWorkComments");
+      if (commentsSection) commentsSection.scrollIntoView({ block: "start" });
+      else { const main = document.querySelector(".admin-main"); if (main) main.scrollTop = 0; }
       return;
     }
     const toggle = event.target.closest("[data-admin-comment-toggle]");
     if (toggle) {
       adminToggleCommentStatus(toggle.dataset.workId, toggle.dataset.commentId, toggle.dataset.adminCommentToggle);
+      return;
+    }
+    const deleteButton = event.target.closest("[data-admin-comment-delete]");
+    if (deleteButton) {
+      adminDeleteComment(deleteButton.dataset.workId, deleteButton.dataset.adminCommentDelete);
     }
   });
 
