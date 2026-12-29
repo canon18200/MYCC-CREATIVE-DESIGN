@@ -430,7 +430,7 @@
   }
 
   .detail-grid{
-    display:grid; grid-template-columns: 1.5fr 1fr;
+    display:grid; grid-template-columns: minmax(0, 18fr) minmax(0, 7fr);
     gap:56px; padding-top:30px;
   }
 
@@ -1017,6 +1017,7 @@
     background:rgba(12,12,17,.58); color:#fff;
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   }
+  .account-bar:not(.is-user){ padding-left:14px; }
   .account-avatar{
     width:30px; height:30px; border-radius:50%; flex:none;
     display:flex; align-items:center; justify-content:center;
@@ -1151,6 +1152,7 @@
   }
   @media (max-width: 520px){
     .account-info{ display:none; }
+    .account-bar:not(.is-user) .account-info{ display:flex; }
     .auth-overlay{ padding:12px; }
     .auth-modal{ padding:24px 18px 20px; max-height:calc(100vh - 24px); }
     .detail-like-panel{ grid-template-columns:1fr; }
@@ -1396,10 +1398,9 @@
       </div>
 
       <div class="account-bar" id="accountBar">
-        <span class="account-avatar" id="accountAvatar" aria-hidden="true">访</span>
+        <span class="account-avatar" id="accountAvatar" aria-hidden="true" hidden></span>
         <div class="account-info">
           <strong id="accountName">游客浏览</strong>
-          <span id="accountRole">注册后可参与讨论与发布</span>
         </div>
         <button type="button" class="account-btn" id="accountActionBtn">注册 / 登录</button>
         <button type="button" class="account-btn subtle" id="logoutBtn" hidden>退出</button>
@@ -1726,7 +1727,7 @@
           <div class="detail-intro" id="detailIntro"></div>
         </div>
 
-        <div>
+        <div class="detail-info-panel">
           <div class="detail-section-label" id="detailMetaLabel">项目信息</div>
           <div class="detail-meta-list">
             <div class="detail-meta-item">
@@ -1831,29 +1832,24 @@
           <label class="field" for="regName">昵称
             <input id="regName" type="text" maxlength="20" placeholder="用于留言与展示" autocomplete="nickname" required>
           </label>
-          <label class="field" for="regRole">身份
-            <select id="regRole">
-              <option value="学生">学生</option>
-              <option value="教师">教师</option>
-            </select>
+          <label class="field" for="regStaffId">学号 / 工号
+            <input id="regStaffId" type="text" maxlength="24" placeholder="如：20260101 或 T202601" autocomplete="username" required>
           </label>
-          <label class="field full" for="regAccount">邮箱 / 手机号
-            <input id="regAccount" type="text" maxlength="60" placeholder="如：name@example.com 或 13800138000" autocomplete="username" required>
+          <label class="field" for="regEmail">邮箱
+            <input id="regEmail" type="email" maxlength="60" placeholder="如：name@example.com" autocomplete="email" required>
           </label>
-          <label class="field" for="regPassword">设置密码
-            <input id="regPassword" type="password" maxlength="64" placeholder="至少 6 位" autocomplete="new-password" required>
-          </label>
-          <label class="field" for="regConfirm">确认密码
-            <input id="regConfirm" type="password" maxlength="64" placeholder="再次输入密码" autocomplete="new-password" required>
+          <label class="field" for="regPassword">密码
+            <input id="regPassword" type="password" maxlength="64" placeholder="默认同学号 / 工号" autocomplete="new-password" required>
           </label>
         </div>
+        <div class="field-hint" id="regPasswordHint">密码默认与学号 / 工号相同，也可以自行修改。</div>
         <div class="moderation-feedback" id="registerFeedback" hidden role="alert"></div>
         <button type="submit" class="primary-btn auth-submit" id="registerSubmit">注册并登录 →</button>
       </form>
 
       <form class="auth-form" id="loginForm" hidden novalidate>
-        <label class="field" for="loginAccount">邮箱 / 手机号
-          <input id="loginAccount" type="text" maxlength="60" placeholder="输入注册账户" autocomplete="username" required>
+        <label class="field" for="loginAccount">邮箱 / 学号 / 工号
+          <input id="loginAccount" type="text" maxlength="60" placeholder="输入注册邮箱、学号或工号" autocomplete="username" required>
         </label>
         <label class="field" for="loginPassword">密码
           <input id="loginPassword" type="password" maxlength="64" placeholder="输入登录密码" autocomplete="current-password" required>
@@ -2760,6 +2756,35 @@
     updateDepth();
   }, { passive: true });
 
+  /* 自动缓慢左右巡游：保持无缝循环；悬停卡片、拖拽或打开浮层时暂停 */
+  const heroAutoMotion = { direction: 1, speed: 18, interval: 18000, elapsed: 0, lastTime: 0, accumulator: 0 };
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function heroAutoPaused() {
+    return isDown || Boolean(wrap.querySelector(".card-shell:hover")) || document.hidden ||
+      overlay.classList.contains("show") || authOverlay.classList.contains("show") || adminOverlay.classList.contains("show");
+  }
+  function heroAutoTick(now) {
+    if (!heroAutoMotion.lastTime) heroAutoMotion.lastTime = now;
+    const dt = Math.min((now - heroAutoMotion.lastTime) / 1000, 0.08);
+    heroAutoMotion.lastTime = now;
+    if (!heroAutoPaused() && !(reducedMotionQuery && reducedMotionQuery.matches)) {
+      heroAutoMotion.elapsed += dt * 1000;
+      if (heroAutoMotion.elapsed >= heroAutoMotion.interval) {
+        heroAutoMotion.direction *= -1;
+        heroAutoMotion.elapsed = 0;
+      }
+      heroAutoMotion.accumulator += heroAutoMotion.speed * dt * heroAutoMotion.direction;
+      const step = heroAutoMotion.accumulator > 0 ? Math.floor(heroAutoMotion.accumulator) : Math.ceil(heroAutoMotion.accumulator);
+      if (step !== 0) {
+        heroAutoMotion.accumulator -= step;
+        wrap.scrollLeft += step;
+        normalizeScroll();
+        wrap.dataset.autoDirection = heroAutoMotion.direction > 0 ? "left" : "right";
+      }
+    }
+    window.requestAnimationFrame(heroAutoTick);
+  }
+
   /* 卡片 hover 交互 */
   shells.forEach(shell => {
     const card = shell.querySelector('.card3d');
@@ -2863,6 +2888,7 @@
     wrap.scrollLeft = groupWidth();
     updateDepth();
   });
+  window.requestAnimationFrame(heroAutoTick);
 
   /* ================= 3. 状态、账户、作品讨论与通用工具 ================= */
   const ADMIN_CODE = "mycc2026";
@@ -3244,7 +3270,14 @@
   if (!Array.isArray(accounts)) accounts = [];
   let sessionUserId = loadStored(STORAGE_KEYS.session, null);
   let currentUser = accounts.find(function (account) { return account.id === sessionUserId; }) || null;
-  if (currentUser) currentUser = { id: currentUser.id, name: currentUser.name, role: currentUser.role, account: currentUser.account };
+  if (currentUser) currentUser = {
+    id: currentUser.id,
+    name: currentUser.name,
+    role: currentUser.role || "",
+    account: currentUser.account || currentUser.email || "",
+    staffId: currentUser.staffId || "",
+    email: currentUser.email || currentUser.account || ""
+  };
   let workSocial = normalizeWorkSocial(loadStored(STORAGE_KEYS.workSocial, null));
   let adminMode = false;
   try { adminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) {}
@@ -3607,23 +3640,27 @@
   const registerFeedback = $("registerFeedback");
   const loginFeedback = $("loginFeedback");
   const regName = $("regName");
-  const regRole = $("regRole");
-  const regAccount = $("regAccount");
+  const regStaffId = $("regStaffId");
+  const regEmail = $("regEmail");
   const regPassword = $("regPassword");
-  const regConfirm = $("regConfirm");
+  const regPasswordHint = $("regPasswordHint");
   const loginAccount = $("loginAccount");
   const loginPassword = $("loginPassword");
   const accountBar = $("accountBar");
   const accountAvatar = $("accountAvatar");
   const accountName = $("accountName");
-  const accountRole = $("accountRole");
   const accountActionBtn = $("accountActionBtn");
   const logoutBtn = $("logoutBtn");
+  let registerPasswordAuto = true;
 
   function normalizeIdentifier(value) { return String(value || "").trim().toLowerCase(); }
 
-  function isValidIdentifier(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || /^1[3-9]\d{9}$/.test(value);
+  function isValidEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
+
+  function updateRegisterPasswordHint() {
+    regPasswordHint.textContent = registerPasswordAuto
+      ? "密码默认与学号 / 工号相同，也可以自行修改。"
+      : "已使用自定义密码；清空密码后重新输入学号 / 工号可恢复默认。";
   }
 
   function makeSalt() {
@@ -3654,16 +3691,16 @@
   function updateAccountUI() {
     if (currentUser) {
       accountBar.classList.add("is-user");
+      accountAvatar.hidden = false;
       accountAvatar.textContent = String(currentUser.name || "我").trim().charAt(0) || "我";
       accountName.textContent = currentUser.name;
-      accountRole.textContent = currentUser.role + " · 已登录";
       accountActionBtn.hidden = true;
       logoutBtn.hidden = false;
     } else {
       accountBar.classList.remove("is-user");
-      accountAvatar.textContent = "访";
+      accountAvatar.hidden = true;
+      accountAvatar.textContent = "";
       accountName.textContent = "游客浏览";
-      accountRole.textContent = "注册后可参与讨论与发布";
       accountActionBtn.hidden = false;
       logoutBtn.hidden = true;
     }
@@ -3689,6 +3726,8 @@
     authReason.textContent = reason || "注册账户后可参与作品讨论、点赞与项目发布。";
     registerForm.reset();
     loginForm.reset();
+    registerPasswordAuto = true;
+    updateRegisterPasswordHint();
     setAuthTab(mode || "register");
     authOverlay.classList.add("show");
     authOverlay.setAttribute("aria-hidden", "false");
@@ -3707,7 +3746,14 @@
   }
 
   function completeLogin(account) {
-    currentUser = { id: account.id, name: account.name, role: account.role, account: account.account };
+    currentUser = {
+      id: account.id,
+      name: account.name,
+      role: account.role || "",
+      account: account.account || account.email || "",
+      staffId: account.staffId || "",
+      email: account.email || account.account || ""
+    };
     saveStored(STORAGE_KEYS.session, currentUser.id);
     updateAccountUI();
     const pending = pendingAuth;
@@ -3746,19 +3792,39 @@
     }
   });
 
+  regStaffId.addEventListener("input", function () {
+    if (registerPasswordAuto) regPassword.value = regStaffId.value.trim();
+  });
+  regPassword.addEventListener("input", function () {
+    registerPasswordAuto = regPassword.value === "" || regPassword.value === regStaffId.value.trim();
+    updateRegisterPasswordHint();
+  });
+
   registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     const name = regName.value.trim();
-    const role = regRole.value === "教师" ? "教师" : "学生";
-    const account = normalizeIdentifier(regAccount.value);
-    const password = regPassword.value;
-    const confirm = regConfirm.value;
+    const staffId = regStaffId.value.trim();
+    const email = normalizeIdentifier(regEmail.value);
+    let password = regPassword.value;
+    if (!password) {
+      password = staffId;
+      regPassword.value = password;
+      registerPasswordAuto = true;
+      updateRegisterPasswordHint();
+    }
     if (name.length < 2) { setFeedback(registerFeedback, "danger", "昵称至少需要 2 个字符。"); regName.focus(); return; }
-    if (!isValidIdentifier(account)) { setFeedback(registerFeedback, "danger", "请输入有效的邮箱或 11 位手机号作为登录账户。"); regAccount.focus(); return; }
-    if (password.length < 6) { setFeedback(registerFeedback, "danger", "密码至少需要 6 位，请重新设置。"); regPassword.focus(); return; }
-    if (password !== confirm) { setFeedback(registerFeedback, "danger", "两次输入的密码不一致，请检查后重试。"); regConfirm.focus(); return; }
-    if (accounts.some(function (a) { return a.account === account; })) {
-      setFeedback(registerFeedback, "danger", "该邮箱或手机号已经注册，请切换到“已有账户登录”。");
+    if (!/^[A-Za-z0-9_-]{3,24}$/.test(staffId)) { setFeedback(registerFeedback, "danger", "学号 / 工号需为 3–24 位字母、数字、下划线或短横线。"); regStaffId.focus(); return; }
+    if (!isValidEmail(email)) { setFeedback(registerFeedback, "danger", "请输入有效的邮箱地址，如 name@example.com。"); regEmail.focus(); return; }
+    if (password.length < 3) { setFeedback(registerFeedback, "danger", "密码至少需要 3 位，建议直接使用学号 / 工号作为默认密码。"); regPassword.focus(); return; }
+    const idKey = normalizeIdentifier(staffId);
+    if (accounts.some(function (a) { return a.staffId && normalizeIdentifier(a.staffId) === idKey; })) {
+      setFeedback(registerFeedback, "danger", "该学号 / 工号已经注册，请切换到“已有账户登录”。");
+      regStaffId.focus();
+      return;
+    }
+    if (accounts.some(function (a) { return normalizeIdentifier(a.email || a.account || "") === email; })) {
+      setFeedback(registerFeedback, "danger", "该邮箱已经注册，请切换到“已有账户登录”。");
+      regEmail.focus();
       return;
     }
     const submit = $("registerSubmit");
@@ -3769,7 +3835,8 @@
       const passwordHash = await hashPassword(password, salt);
       const newAccount = {
         id: "account-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-        name: name, role: role, account: account, salt: salt, passwordHash: passwordHash,
+        name: name, staffId: staffId, email: email, account: email,
+        salt: salt, passwordHash: passwordHash,
         createdAt: new Date().toISOString()
       };
       accounts.push(newAccount);
@@ -3790,7 +3857,11 @@
     const account = normalizeIdentifier(loginAccount.value);
     const password = loginPassword.value;
     if (!account || !password) { setFeedback(loginFeedback, "danger", "请输入账户与密码。"); return; }
-    const stored = accounts.find(function (a) { return a.account === account; });
+    const stored = accounts.find(function (a) {
+      return normalizeIdentifier(a.email || "") === account ||
+        normalizeIdentifier(a.staffId || "") === account ||
+        normalizeIdentifier(a.account || "") === account;
+    });
     if (!stored) { setFeedback(loginFeedback, "danger", "未找到该账户，请检查输入或先注册账户。"); return; }
     const submit = $("loginSubmit");
     submit.disabled = true;
@@ -3904,6 +3975,7 @@
       detailCommentList.innerHTML = shown.map(function (c) {
         const hidden = c.status === "hidden";
         const roleClass = c.role === "学生" ? " student" : "";
+        const roleBadge = c.role ? '<span class="role-badge' + roleClass + '">' + escapeHTML(c.role) + "</span>" : "";
         const parent = c.replyTo ? allComments.find(function (item) { return item.id === c.replyTo; }) : null;
         const replyAuthor = c.replyToAuthor || (parent ? parent.author : "");
         const chips = [];
@@ -3917,7 +3989,7 @@
           <div class="comment-item${hidden ? " is-hidden" : ""}" data-comment-id="${escapeHTML(c.id)}">
             <div class="comment-item-top">
               <div class="comment-item-author">
-                <span class="role-badge${roleClass}">${escapeHTML(c.role || "学生")}</span>
+                ${roleBadge}
                 <strong>${escapeHTML(c.author || "匿名")}</strong>
                 ${chips.join("")}
               </div>
@@ -3934,7 +4006,7 @@
     guestDiscussionGate.hidden = Boolean(currentUser);
     detailCommentForm.hidden = !currentUser;
     if (currentUser) {
-      commentAs.innerHTML = "以 <strong>" + escapeHTML(currentUser.name) + "</strong>（" + escapeHTML(currentUser.role) + "）身份留言";
+      commentAs.innerHTML = "以 <strong>" + escapeHTML(currentUser.name) + "</strong>" + (currentUser.role ? "（" + escapeHTML(currentUser.role) + "）" : "") + " 身份留言";
     } else {
       commentAs.textContent = "登录后以已注册身份留言";
     }
@@ -3998,7 +4070,7 @@
     const flagged = check.level === "warn";
     const comment = {
       id: "work-comment-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-      author: currentUser.name, authorId: currentUser.id, role: currentUser.role, body: body,
+      author: currentUser.name, authorId: currentUser.id, role: currentUser.role || "", body: body,
       createdAt: new Date().toISOString(),
       replyTo: replyTarget ? replyTarget.id : null,
       replyToAuthor: replyTarget ? replyTarget.author : null,
@@ -4926,7 +4998,7 @@
         return `<div class="admin-comment${hidden ? " is-hidden" : ""}">
           <div class="admin-comment-head">
             <div class="admin-comment-who">
-              <span class="role-badge${c.role === "学生" ? " student" : ""}">${escapeHTML(c.role || "学生")}</span>
+              ${c.role ? '<span class="role-badge' + (c.role === "学生" ? " student" : "") + '">' + escapeHTML(c.role) + "</span>" : ""}
               <strong>${escapeHTML(c.author || "匿名")}</strong>
               <span class="admin-comment-work">${escapeHTML(row.workTitle)}</span>
               <span class="admin-status-row">${chips.join("")}</span>
@@ -4968,7 +5040,7 @@
             <input id="adminCommentAuthor" type="text" maxlength="30" value="${escapeHTML(c.author || "")}">
           </label>
           <label class="field" for="adminCommentRole">评论身份
-            <select id="adminCommentRole"><option value="学生"${c.role === "学生" ? " selected" : ""}>学生</option><option value="教师"${c.role === "教师" ? " selected" : ""}>教师</option></select>
+            <select id="adminCommentRole"><option value=""${c.role ? "" : " selected"}>不标注身份</option><option value="学生"${c.role === "学生" ? " selected" : ""}>学生</option><option value="教师"${c.role === "教师" ? " selected" : ""}>教师</option></select>
           </label>
           <label class="field full" for="adminCommentTitle">小标题（可选）
             <input id="adminCommentTitle" type="text" maxlength="100" value="${escapeHTML(c.title || "")}" placeholder="主贴式评论可填写标题，普通评论可留空">
@@ -4999,7 +5071,8 @@
     const author = $("adminCommentAuthor").value.trim();
     const body = $("adminCommentBody").value.trim();
     const title = $("adminCommentTitle").value.trim();
-    const role = $("adminCommentRole").value === "教师" ? "教师" : "学生";
+    const roleValue = $("adminCommentRole").value;
+    const role = roleValue === "教师" ? "教师" : roleValue === "学生" ? "学生" : "";
     const status = $("adminCommentStatus").value === "hidden" ? "hidden" : "visible";
     const flagged = $("adminCommentFlagged").checked || status === "hidden";
     if (!author) { showAdminInlineFeedback(feedback, "danger", "评论作者不能为空。"); $("adminCommentAuthor").focus(); return; }
