@@ -100,10 +100,11 @@
   .hero-brand{
     display:inline-flex; align-items:center; gap:17px;
     padding:10px 22px 11px 17px; color:#fff; text-decoration:none; line-height:1;
-    background:#e6001b; box-shadow:0 12px 36px rgba(220,0,22,.24);
-    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    background:transparent; box-shadow:none;
+    transform-origin:top left; transform:scale(.7);
+    transition:opacity .2s ease;
   }
-  .hero-brand:hover{ transform:translateY(-1px); background:#f0001d; box-shadow:0 16px 44px rgba(220,0,22,.34); }
+  .hero-brand:hover{ opacity:.82; }
   .hero-brand:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
   .hero-brand strong{
     font-family:"KaiTi","STKaiti","FangSong",serif;
@@ -1410,10 +1411,6 @@
     .admin-top-actions{ width:100%; }
     .admin-top-actions .ghost-btn{ flex:1; }
   }
-  @media (max-width: 380px){
-    .corner.top-left{ top:66px; }
-  }
-
 </style>
 </head>
 <body>
