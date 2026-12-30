@@ -97,9 +97,26 @@
   }
 
   .corner{ position:absolute; top:40px; left:0; z-index:12; font-size:12px; letter-spacing:.06em; }
-  .top-left{ color:#d8d8de; font-weight:500; line-height:1.7; }
-  .top-left .line1{ color:#fff; font-weight:700; font-size:13px; }
-  .top-left .line2{ color:#9a9aa3; font-size:11px; letter-spacing:.12em; }
+  .hero-brand{
+    display:inline-flex; align-items:center; gap:17px;
+    padding:10px 22px 11px 17px; color:#fff; text-decoration:none; line-height:1;
+    background:#e6001b; box-shadow:0 12px 36px rgba(220,0,22,.24);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .hero-brand:hover{ transform:translateY(-1px); background:#f0001d; box-shadow:0 16px 44px rgba(220,0,22,.34); }
+  .hero-brand:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+  .hero-brand strong{
+    font-family:"KaiTi","STKaiti","FangSong",serif;
+    font-size:52px; line-height:.95; font-weight:700; letter-spacing:.01em;
+    color:#fff; white-space:nowrap; -webkit-text-stroke:.55px #fff;
+    text-shadow:0 2px 0 rgba(120,0,12,.16);
+  }
+  .hero-brand > span{
+    display:flex; flex-direction:column; justify-content:center; gap:8px;
+    padding-left:18px; border-left:1px solid rgba(255,255,255,.82); min-width:0;
+  }
+  .hero-brand .line1{ display:block; color:#fff; font-size:17px; line-height:1.15; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+  .hero-brand .line2{ display:block; color:rgba(255,255,255,.94); font-size:10.5px; line-height:1.2; font-weight:600; letter-spacing:.19em; white-space:nowrap; }
 
   .headline-block{ position:absolute; top:150px; left:0; z-index:12; max-width:820px; }
   .eyebrow{
@@ -583,6 +600,11 @@
     .stat{ right:0; top:130px; width:210px; }
     .headline-block{ top:130px; left:0; }
     .corner{ top:24px; left:0; }
+    .hero-brand{ gap:9px; padding:6px 12px 7px 9px; }
+    .hero-brand strong{ font-size:34px; -webkit-text-stroke:.4px #fff; }
+    .hero-brand > span{ gap:4px; padding-left:11px; }
+    .hero-brand .line1{ font-size:12px; letter-spacing:.01em; }
+    .hero-brand .line2{ font-size:8px; letter-spacing:.12em; }
     .cards-wrap{ top:56%; gap:10px; padding: 72px calc(50vw - 36vw) 36px; }
     .card-shell{ flex: 0 0 72vw; max-width:360px; }
     .bottom-right{ display:none; }
@@ -1388,6 +1410,9 @@
     .admin-top-actions{ width:100%; }
     .admin-top-actions .ghost-btn{ flex:1; }
   }
+  @media (max-width: 380px){
+    .corner.top-left{ top:66px; }
+  }
 
 </style>
 </head>
@@ -1401,8 +1426,13 @@
 
     <div class="hero-inner">
       <div class="corner top-left">
-        <div class="line1" data-copy="heroTopLine1">项目制教学成果平台</div>
-        <div class="line2" data-copy="heroTopLine2">MYCC · CREATIVE DESIGN</div>
+        <a class="hero-brand" href="index.html" aria-label="返回创见平台首页">
+          <strong>创见</strong>
+          <span>
+            <b class="line1" data-copy="heroTopLine1">项目制教学成果平台</b>
+            <small class="line2" data-copy="heroTopLine2">MYCC · CREATIVE DESIGN</small>
+          </span>
+        </a>
       </div>
 
       <div class="account-bar" id="accountBar">
@@ -2763,35 +2793,6 @@
     updateDepth();
   }, { passive: true });
 
-  /* 自动缓慢左右巡游：保持无缝循环；悬停卡片、拖拽或打开浮层时暂停 */
-  const heroAutoMotion = { direction: 1, speed: 18, interval: 18000, elapsed: 0, lastTime: 0, accumulator: 0 };
-  const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  function heroAutoPaused() {
-    return isDown || Boolean(wrap.querySelector(".card-shell:hover")) || document.hidden ||
-      overlay.classList.contains("show") || authOverlay.classList.contains("show") || adminOverlay.classList.contains("show");
-  }
-  function heroAutoTick(now) {
-    if (!heroAutoMotion.lastTime) heroAutoMotion.lastTime = now;
-    const dt = Math.min((now - heroAutoMotion.lastTime) / 1000, 0.08);
-    heroAutoMotion.lastTime = now;
-    if (!heroAutoPaused() && !(reducedMotionQuery && reducedMotionQuery.matches)) {
-      heroAutoMotion.elapsed += dt * 1000;
-      if (heroAutoMotion.elapsed >= heroAutoMotion.interval) {
-        heroAutoMotion.direction *= -1;
-        heroAutoMotion.elapsed = 0;
-      }
-      heroAutoMotion.accumulator += heroAutoMotion.speed * dt * heroAutoMotion.direction;
-      const step = heroAutoMotion.accumulator > 0 ? Math.floor(heroAutoMotion.accumulator) : Math.ceil(heroAutoMotion.accumulator);
-      if (step !== 0) {
-        heroAutoMotion.accumulator -= step;
-        wrap.scrollLeft += step;
-        normalizeScroll();
-        wrap.dataset.autoDirection = heroAutoMotion.direction > 0 ? "left" : "right";
-      }
-    }
-    window.requestAnimationFrame(heroAutoTick);
-  }
-
   /* 卡片 hover 交互 */
   shells.forEach(shell => {
     const card = shell.querySelector('.card3d');
@@ -2895,7 +2896,6 @@
     wrap.scrollLeft = groupWidth();
     updateDepth();
   });
-  window.requestAnimationFrame(heroAutoTick);
 
   /* ================= 3. 状态、账户、作品讨论与通用工具 ================= */
   const ADMIN_CODE = "mycc2026";
