@@ -334,6 +334,19 @@
   }
   .filter-btn:hover{ border-color:#cfcfcf; color:#111; }
   .filter-btn.active{ background:#141414; border-color:#141414; color:#fff; }
+  .major-filter-bar{
+    display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    width:fit-content; max-width:100%; margin-top:14px; padding:8px 14px;
+    border:1px solid #ead9b3; border-radius:999px; background:#faf4e5;
+  }
+  .major-filter-label{ font-size:10px; letter-spacing:.12em; font-weight:700; color:#92733b; }
+  #activeMajorName{ font-size:12px; line-height:1.6; font-weight:800; color:#211b12; }
+  .major-filter-clear{
+    border:0; background:none; padding:0; margin-left:3px; cursor:pointer;
+    font-family:inherit; font-size:11px; line-height:1.6; font-weight:600;
+    color:#775a23; text-decoration:underline; text-underline-offset:3px;
+  }
+  .major-filter-clear:hover{ color:#111; }
 
   .work-section{ max-width:1280px; margin:0 auto; padding:30px 44px 100px; }
   .work-body{ display:grid; grid-template-columns: 220px 1fr; gap:44px; align-items:start; }
@@ -557,6 +570,17 @@
     transition:color .2s;
   }
   .footer-col a:hover{ color:#fff; }
+  .footer-major{
+    appearance:none; -webkit-appearance:none; border:0; background:none; padding:0;
+    font:inherit; line-height:inherit; color:#9a9aa3; text-align:left; cursor:pointer;
+    transition:color .2s;
+  }
+  .footer-major:hover{ color:#fff; }
+  .footer-major.is-active{
+    color:var(--gold); font-weight:700;
+    text-decoration:underline; text-underline-offset:4px;
+  }
+  .footer-major:focus-visible{ color:#fff; outline:1px solid var(--gold); outline-offset:3px; }
 
   .footer-bottom{
     display:flex;
@@ -1506,6 +1530,11 @@
           <button class="filter-btn" data-tab="courses" role="tab" aria-selected="false">专业课程</button>
           <button class="filter-btn" data-tab="workbench" role="tab" aria-selected="false">项目工作台</button>
         </div>
+        <div class="major-filter-bar" id="majorFilterBar" role="status" aria-live="polite" hidden>
+          <span class="major-filter-label">当前专业筛选</span>
+          <strong id="activeMajorName"></strong>
+          <button type="button" class="major-filter-clear" id="clearMajorFilter">查看全部专业 ×</button>
+        </div>
       </div>
     </header>
 
@@ -1655,7 +1684,7 @@
             <div class="recent-entries">
               <div class="recent-head">
                 <h4>最近录入</h4>
-                <span>仅显示在当前浏览器中新增的内容</span>
+                <span id="recentHint">仅显示在当前浏览器中新增的内容</span>
               </div>
               <div id="recentEntries"></div>
             </div>
@@ -1684,13 +1713,13 @@
         <div class="footer-col">
           <h4>学院专业</h4>
           <ul>
-            <li>产品设计</li>
-            <li>新媒体艺术</li>
-            <li>艺术设计学</li>
-            <li>风景园林</li>
-            <li>城乡规划</li>
-            <li>智能工程与创意设计</li>
-            <li>数字媒体技术</li>
+            <li><button type="button" class="footer-major" data-major-filter="产品设计">产品设计</button></li>
+            <li><button type="button" class="footer-major" data-major-filter="新媒体艺术">新媒体艺术</button></li>
+            <li><button type="button" class="footer-major" data-major-filter="艺术设计学">艺术设计学</button></li>
+            <li><button type="button" class="footer-major" data-major-filter="风景园林">风景园林</button></li>
+            <li><button type="button" class="footer-major" data-major-filter="城乡规划">城乡规划</button></li>
+            <li><button type="button" class="footer-major" data-major-filter="智能工程与创意设计">智能工程与创意设计</button></li>
+            <li><button type="button" class="footer-major" data-major-filter="数字媒体技术">数字媒体技术</button></li>
           </ul>
         </div>
 
@@ -3293,7 +3322,7 @@
   const workbenchPanel = $("workbenchPanel");
   const workBody = document.querySelector(".work-body");
 
-  let state = { tab: "outcomes", workbenchType: "project" };
+  let state = { tab: "outcomes", workbenchType: "project", major: null };
   let currentView = { kind: "outcomes", items: [] };
   let detailContext = { kind: "outcomes", items: [] };
   let currentProject = null;
@@ -3306,6 +3335,10 @@
 
   const tabButtons = Array.from(document.querySelectorAll("#filterBar .filter-btn"));
   const workbenchButtons = Array.from(workbenchIndexList.querySelectorAll("button"));
+  const majorFilterBar = $("majorFilterBar");
+  const activeMajorName = $("activeMajorName");
+  const clearMajorFilterBtn = $("clearMajorFilter");
+  const footerMajorButtons = Array.from(document.querySelectorAll("[data-major-filter]"));
 
   /* ================= 4. 作品分类与作品列表 ================= */
   function setTab(tab) {
@@ -3354,6 +3387,47 @@
     return getCourses();
   }
 
+  function visibleItemsForTab(tab) {
+    const list = itemsForTab(tab);
+    return state.major ? list.filter(function (item) { return item.major === state.major; }) : list;
+  }
+
+  function syncMajorFilterUI() {
+    footerMajorButtons.forEach(function (btn) {
+      const active = btn.dataset.majorFilter === state.major;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    majorFilterBar.hidden = !state.major;
+    activeMajorName.textContent = state.major || "";
+    const workSection = document.getElementById("work");
+    if (workSection) {
+      if (state.major) workSection.dataset.activeMajor = state.major;
+      else delete workSection.dataset.activeMajor;
+    }
+  }
+
+  function refreshMajorFilteredView() {
+    if (state.tab === "workbench" && currentUser) renderWorkbench();
+    else if (state.tab !== "workbench") renderWorks(state.tab);
+  }
+
+  function setMajorFilter(major) {
+    if (!majors.includes(major)) return;
+    state.major = major;
+    syncMajorFilterUI();
+    refreshMajorFilteredView();
+    const target = document.getElementById("work");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function clearMajorFilter() {
+    if (!state.major) return;
+    state.major = null;
+    syncMajorFilterUI();
+    refreshMajorFilteredView();
+  }
+
   function cardMeta(tab, item) {
     if (tab === "outcomes") return item.year + " · " + item.projectType;
     if (tab === "exhibitions") return item.time + " · " + item.exhibitionType;
@@ -3368,7 +3442,7 @@
 
   function renderWorks(tab) {
     const cfg = TAB_CONFIG[tab];
-    const list = itemsForTab(tab);
+    const list = visibleItemsForTab(tab);
     currentView = { kind: tab, items: list };
     grid.innerHTML = list.map(function (p) {
       const badge = cardBadge(tab, p);
@@ -3392,11 +3466,16 @@
       el.addEventListener("click", function () { openDetail(el.dataset.id); });
     });
 
-    zoneTitle.textContent = cfg.label;
-    zoneDesc.textContent = cfg.desc;
+    zoneTitle.textContent = state.major ? cfg.label + " · " + state.major : cfg.label;
+    zoneDesc.textContent = state.major ? "仅呈现「" + state.major + "」专业的" + cfg.label + "内容" : cfg.desc;
     indexNote.textContent = cfg.note;
     countDisplay.textContent = String(list.length).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
-    countText.textContent = "当前展示 " + list.length + " " + cfg.unit + " · " + cfg.label + "共 " + list.length + " " + cfg.unit;
+    countText.textContent = state.major
+      ? "当前仅展示「" + state.major + "」专业的 " + list.length + " " + cfg.unit + " · " + cfg.label
+      : "当前展示 " + list.length + " " + cfg.unit + " · " + cfg.label + "共 " + list.length + " " + cfg.unit;
+    emptyState.innerHTML = state.major
+      ? "目前没有符合条件的内容。<br>「" + escapeHTML(state.major) + "」专业暂无" + escapeHTML(cfg.label) + "内容，可切换其他分类或点击“查看全部专业”。"
+      : "目前没有符合条件的内容。<br>请切换作品分类查看。";
     grid.hidden = false;
     grid.style.display = list.length ? "" : "none";
     emptyState.classList.toggle("show", list.length === 0);
@@ -3422,6 +3501,11 @@
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  footerMajorButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { setMajorFilter(btn.dataset.majorFilter); });
+  });
+  clearMajorFilterBtn.addEventListener("click", clearMajorFilter);
 
   /* ================= 5. 通用详情层与轮播 ================= */
   const overlay = $("detailOverlay");
@@ -4209,6 +4293,7 @@
   const wbCourseCoverName = $("wbCourseCoverName");
   const clearWbCourseCover = $("clearWbCourseCover");
   const recentEntries = $("recentEntries");
+  const recentHint = $("recentHint");
 
   const PROJECT_TYPES_BY_KIND = {
     outcome: ["研发项目", "横向项目"],
@@ -4319,9 +4404,15 @@
     wbCourseFields.hidden = isProject;
     wbProjectFields.querySelectorAll("input, select, textarea").forEach(function (el) { el.disabled = !isProject; });
     wbCourseFields.querySelectorAll("input, select, textarea").forEach(function (el) { el.disabled = isProject; });
+    if (state.major) {
+      wbMajor.value = state.major;
+      wbCourseMajor.value = state.major;
+      wbMajor.disabled = true;
+      wbCourseMajor.disabled = true;
+    }
     workbenchButtons.forEach(function (btn) { btn.classList.toggle("active", btn.dataset.workbench === state.workbenchType); });
     wbFormTitle.textContent = isProject ? "录入项目信息" : "录入课程信息";
-    wbFormSubtitle.textContent = isProject ? "提交后立即进入「项目成果」或「专题展览」栏目。" : "提交后立即进入「专业课程」栏目，展示课程基础信息与案例精华。";
+    wbFormSubtitle.textContent = (isProject ? "提交后立即进入「项目成果」或「专题展览」栏目。" : "提交后立即进入「专业课程」栏目，展示课程基础信息与案例精华。") + (state.major ? " 当前已筛选「" + state.major + "」专业，发布内容将归入该专业。" : "");
     wbSubmitBtn.textContent = isProject ? (wbKind.value === "exhibition" ? "发布到专题展览 →" : "发布到项目成果 →") : "发布到专业课程 →";
   }
 
@@ -4331,9 +4422,9 @@
   }
 
   function renderRecentEntries() {
-    const items = customProjects.concat(customCourses).slice().sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+    const items = customProjects.concat(customCourses).filter(function (item) { return !state.major || item.major === state.major; }).slice().sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
     if (!items.length) {
-      recentEntries.innerHTML = '<div class="recent-empty">还没有新增记录。填写上方表单并发布后，会显示在这里，并同步到对应栏目。</div>';
+      recentEntries.innerHTML = '<div class="recent-empty">' + (state.major ? "「" + escapeHTML(state.major) + "」专业还没有新增记录。填写上方表单并发布后，会显示在这里。" : "还没有新增记录。填写上方表单并发布后，会显示在这里，并同步到对应栏目。") + "</div>";
       return;
     }
     recentEntries.innerHTML = items.map(function (item) {
@@ -4354,11 +4445,18 @@
 
   function renderWorkbench() {
     setWorkbenchType(state.workbenchType, false);
-    zoneTitle.textContent = TAB_CONFIG.workbench.label;
-    zoneDesc.textContent = TAB_CONFIG.workbench.desc;
-    indexNote.textContent = TAB_CONFIG.workbench.note;
-    countDisplay.textContent = String(customProjects.length + customCourses.length).padStart(2, "0");
-    countText.textContent = "当前浏览器已保存 " + customProjects.length + " 个项目、" + customCourses.length + " 门课程录入";
+    const scopedProjects = state.major ? customProjects.filter(function (item) { return item.major === state.major; }) : customProjects;
+    const scopedCourses = state.major ? customCourses.filter(function (item) { return item.major === state.major; }) : customCourses;
+    zoneTitle.textContent = state.major ? TAB_CONFIG.workbench.label + " · " + state.major : TAB_CONFIG.workbench.label;
+    zoneDesc.textContent = state.major ? "仅呈现「" + state.major + "」专业的项目与课程录入" : TAB_CONFIG.workbench.desc;
+    indexNote.textContent = state.major
+      ? "当前学院专业为「" + state.major + "」。下方表单的所属专业已锁定为该专业，最近录入也只显示该专业内容。"
+      : TAB_CONFIG.workbench.note;
+    countDisplay.textContent = String(scopedProjects.length + scopedCourses.length).padStart(2, "0");
+    countText.textContent = state.major
+      ? "「" + state.major + "」专业已保存 " + scopedProjects.length + " 个项目、" + scopedCourses.length + " 门课程录入"
+      : "当前浏览器已保存 " + customProjects.length + " 个项目、" + customCourses.length + " 门课程录入";
+    recentHint.textContent = state.major ? "仅显示「" + state.major + "」专业的新增内容" : "仅显示在当前浏览器中新增的内容";
     renderRecentEntries();
   }
 
@@ -5276,6 +5374,7 @@
   updateAccountUI();
   syncHeroContent();
   syncAdminFloat();
+  syncMajorFilterUI();
   setTab("outcomes");
   if (window.location.hash === "#admin") openAdmin();
 
